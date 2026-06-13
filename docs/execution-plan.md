@@ -90,6 +90,7 @@ Update the **Plan registry** (§3) when status changes.
 | **P04a** | [Swipe Direction Fade](#p04a--swipe-direction-fade) | 3 | F1 | `done` | P04 |
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `done` | P04 |
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `done` | P04 |
+| **P05c** | [Contribution Grid UX](#p05c--contribution-grid-ux) | 4 | F2 | `done` | P05a |
 | **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
 
@@ -100,7 +101,7 @@ Update the **Plan registry** (§3) when status changes.
 
 **Active:** P06 — Data — Backup (`backlog`)
 
-**Next up:** P06 (P05b schedule planner complete)
+**Next up:** P06 (P05c contribution grid UX complete)
 
 ---
 
@@ -371,6 +372,40 @@ flowchart TD
 
 ---
 
+### P05c — Contribution Grid UX
+
+| | |
+| --- | --- |
+| **Slices** | [Slice 4](./implementation-spec.md#8-slice-4--contribution-grid) (UX refinement) |
+| **Features** | F2 |
+| **Goal** | Adaptive 1–12 week heatmap with full-width cells; week-strip mode for new users |
+| **User value** | Meaningful history at a glance without a sea of empty cells; swipe cards appear sooner |
+
+**Includes**
+
+- `getAdaptiveWeekCount` — window grows with rating history (min 1, max 12 weeks)
+- `buildWeekStrip` — single-row “This week” layout when `weekCount === 1`
+- `computeContributionCellSize` — cells scale to content width (18–36px clamp)
+- Dynamic heatmap titles (`This week` / `Last N weeks`)
+- `HourDayGrid` removed from Today header (component retained for F11)
+
+**Entry criteria**
+
+- P05a `done`
+
+**Exit criteria**
+
+- [x] New user sees full-width week strip, not 12×7 gray grid
+- [x] History grows to max 12 weeks; today anchored bottom-right in heatmap mode
+- [x] Padding cells hidden; horizontal scroll only when grid exceeds viewport
+- [x] Unit tests for adaptive mapper, week strip, cell sizing
+
+**Parallel:** May run alongside P06 after P05a.
+
+**Spec reference:** implementation-spec §8 · product-plan §6.2
+
+---
+
 ### P06 — Data — Backup
 
 | | |
@@ -476,6 +511,7 @@ Skip: refactors, internal-only chores, commit-level noise.
 | 2026-06-12 | P04 marked `done` — hour list swipe loop, daily hour grid, progress counter, hourly swipe modal |
 | 2026-06-12 | P04a marked `done` — progressive swipe direction tint on hour cards |
 | 2026-06-12 | P05b marked `done` — weekly schedule blocks, color picker, Today hour chips (F4, F5) |
+| 2026-06-13 | P05c marked `done` — adaptive contribution grid, full-width cells, week-strip mode |
 
 ---
 

@@ -5,16 +5,24 @@ import {
   getContributionDateRange,
   getWeekStart,
 } from "../build-contribution-weeks";
+import { MAX_WEEKS_IN_GRID } from "../get-adaptive-week-count";
 
 describe("buildContributionWeeks", () => {
   const today = "2026-06-12"; // Thursday
   const weekStartsOn = 1; // Monday
 
-  it("builds seven weekday rows with twelve week columns each", () => {
+  it("builds seven weekday rows with twelve week columns by default", () => {
     const rows = buildContributionWeeks(today, weekStartsOn, {});
 
     expect(rows).toHaveLength(7);
     expect(rows.every((row) => row.length === 12)).toBe(true);
+  });
+
+  it("builds seven weekday rows with a custom week count", () => {
+    const rows = buildContributionWeeks(today, weekStartsOn, {}, 3);
+
+    expect(rows).toHaveLength(7);
+    expect(rows.every((row) => row.length === 3)).toBe(true);
   });
 
   it("includes exactly the active dates from grid start through today", () => {
@@ -24,7 +32,7 @@ describe("buildContributionWeeks", () => {
       .map((cell) => cell.date)
       .filter((date): date is string => date !== null);
 
-    const { startDate } = getContributionDateRange(today, weekStartsOn);
+    const { startDate } = getContributionDateRange(today, weekStartsOn, MAX_WEEKS_IN_GRID);
     const expectedDays =
       DateTime.fromISO(today).diff(DateTime.fromISO(startDate), "days").days + 1;
 

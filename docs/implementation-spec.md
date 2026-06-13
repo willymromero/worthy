@@ -415,7 +415,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 
 ### 8.2 Acceptance Criteria
 
-- [ ] **AC-4.1** Grid shows 12 weeks × 7 columns (per `week_starts_on`).
+- [ ] **AC-4.1** Grid shows up to 12 weeks × 7 weekday rows (per `week_starts_on`); adaptive minimum 1 week with week-strip layout.
 - [ ] **AC-4.2** 0 swipes → gray cell.
 - [ ] **AC-4.3** 10 worth hours → step 10/24 green (not red despite any not-worth swipes).
 - [ ] **AC-4.4** 24 worth hours → full green.

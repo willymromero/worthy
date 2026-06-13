@@ -26,6 +26,8 @@
     },
     "heatmap": {
       "title": "Last 12 weeks",
+      "titleThisWeek": "This week",
+      "titleLastWeeks": "Last {{count}} weeks",
       "unrated": "No worth hours",
       "worthHours_one": "{{count}} worth hour",
       "worthHours_other": "{{count}} worth hours",

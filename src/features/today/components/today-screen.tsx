@@ -19,7 +19,6 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 
 import { DayProgress } from "./day-progress";
 import { ContributionGrid } from "./contribution-grid";
-import { HourDayGrid } from "./hour-day-grid";
 import { HourListRow } from "./hour-list-row";
 import { HourlySwipeModal } from "./hourly-swipe-modal";
 import { useContributionGrid } from "../hooks/use-contribution-grid";
@@ -47,7 +46,7 @@ export function TodayScreen() {
     refresh,
   } = useTodayHours();
 
-  const { rows, refresh: refreshContribution } = useContributionGrid();
+  const { rows, weekCount, layoutMode, refresh: refreshContribution } = useContributionGrid();
 
   useFocusEffect(
     useCallback(() => {
@@ -99,9 +98,12 @@ export function TodayScreen() {
           </ThemedText>
         </View>
 
-        <ContributionGrid rows={rows} onDayPress={handleDayPress} />
-
-        <HourDayGrid hours={hours} />
+        <ContributionGrid
+          rows={rows}
+          layoutMode={layoutMode}
+          weekCount={weekCount}
+          onDayPress={handleDayPress}
+        />
 
         <DayProgress progress={progress} />
 
@@ -121,8 +123,9 @@ export function TodayScreen() {
       t,
       formattedDate,
       rows,
+      layoutMode,
+      weekCount,
       handleDayPress,
-      hours,
       progress,
       rateButtonLabel,
     ],

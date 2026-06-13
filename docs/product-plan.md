@@ -192,9 +192,11 @@ Rating an hour always means the same thing, whether the user swipes **in the lis
 
 **Layout (v1)**
 
-- **Rows:** weekdays (7 rows per `weekStartsOn` — Monday start default).
-- **Columns:** weeks (12 columns; oldest → newest, left to right).
-- **Orientation:** GitHub-style — **wider than tall**; horizontally scrollable when columns exceed viewport width.
+- **Adaptive window:** 1–12 weeks based on rating history (min = current week only; max = 12 weeks).
+- **Week-strip mode:** when only one week is shown, render a single row of 7 weekday columns with short labels (`This week`).
+- **Heatmap mode:** when 2+ weeks, use GitHub-style 7 weekday rows × N week columns (oldest → newest, left to right).
+- **Cell sizing:** cells scale to fill available content width (clamped 18–36px); horizontal scroll only when the grid exceeds viewport width.
+- **Padding:** future days and out-of-range cells are not rendered (no empty gray placeholders).
 - **Cells:** one calendar day each.
 - **Metric:** `worthCount` = number of hours swiped **worth** (`worth: true`) that day.
 
@@ -261,7 +263,7 @@ Both stay in sync after every swipe.
 
 **UI placement**
 
-- Between week/month heatmap and hour list on Today tab (or above list).
+- v1: primary hour visualization is the scrollable hour list (F3); compact `HourDayGrid` is deferred to F11 parallax collapsed strip.
 - i18n: `today.hourGrid.unrated`, `.worth`, `.notWorth`.
 
 ---

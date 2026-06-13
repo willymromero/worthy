@@ -5,3 +5,5 @@ export type ContributionDayCell = {
 };
 
 export type ContributionWeekRow = ContributionDayCell[];
+
+export type ContributionLayoutMode = "weekStrip" | "heatmap";

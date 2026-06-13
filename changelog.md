@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Contribution grid UX (P05c)**: adaptive 1–12 week window, full-width scaled cells, week-strip mode for new users; `HourDayGrid` removed from Today header
 - **Today scroll layout**: vertical scroll indicator sits at screen edge; content padding moved into `ScreenContentColumn` wrapper
 - `schedule_block` Drizzle migration (`drizzle/0001_unknown_tomas.sql`); integration test helper applies all migrations
 - **Swipe feedback**: hour cards fade green/red while dragging to preview worth/not-worth direction (P04a)

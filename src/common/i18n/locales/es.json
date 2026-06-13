@@ -26,6 +26,8 @@
     },
     "heatmap": {
       "title": "Últimas 12 semanas",
+      "titleThisWeek": "Esta semana",
+      "titleLastWeeks": "Últimas {{count}} semanas",
       "unrated": "Sin horas que valieron la pena",
       "worthHours_one": "{{count}} hora que valió la pena",
       "worthHours_other": "{{count}} horas que valieron la pena",

@@ -6,20 +6,38 @@ import { db } from "@/common/db/client";
 import { getTodayLocal } from "@/common/utils/date";
 
 import { getContributionWorthCounts } from "../api/get-contribution-worth-counts";
+import { buildWeekStrip } from "../mappers/build-week-strip";
 import {
   buildContributionWeeks,
   getContributionDateRange,
 } from "../mappers/build-contribution-weeks";
-import type { ContributionWeekRow } from "../types/contribution-grid";
+import {
+  getAdaptiveWeekCount,
+  MAX_WEEKS_IN_GRID,
+} from "../mappers/get-adaptive-week-count";
+import type {
+  ContributionLayoutMode,
+  ContributionWeekRow,
+} from "../types/contribution-grid";
 
 const CLOCK_INTERVAL_MS = 60_000;
 
-async function loadContributionWeeks(
+type ContributionGridState = {
+  rows: ContributionWeekRow[];
+  weekCount: number;
+  layoutMode: ContributionLayoutMode;
+};
+
+async function loadContributionGrid(
   today: string,
   timezone: string,
   weekStartsOn: number,
-): Promise<ContributionWeekRow[]> {
-  const { startDate, endDate } = getContributionDateRange(today, weekStartsOn);
+): Promise<ContributionGridState> {
+  const { startDate, endDate } = getContributionDateRange(
+    today,
+    weekStartsOn,
+    MAX_WEEKS_IN_GRID,
+  );
   const worthCountsByDate = await getContributionWorthCounts(
     db,
     timezone,
@@ -27,13 +45,25 @@ async function loadContributionWeeks(
     endDate,
   );
 
-  return buildContributionWeeks(today, weekStartsOn, worthCountsByDate);
+  const weekCount = getAdaptiveWeekCount(today, weekStartsOn, worthCountsByDate);
+  const layoutMode: ContributionLayoutMode =
+    weekCount === 1 ? "weekStrip" : "heatmap";
+  const rows =
+    layoutMode === "weekStrip"
+      ? buildWeekStrip(today, weekStartsOn, worthCountsByDate)
+      : buildContributionWeeks(today, weekStartsOn, worthCountsByDate, weekCount);
+
+  return { rows, weekCount, layoutMode };
 }
 
 export function useContributionGrid() {
   const profile = useAppProfile();
   const [clockTick, setClockTick] = useState(0);
-  const [weeks, setWeeks] = useState<ContributionWeekRow[]>([]);
+  const [gridState, setGridState] = useState<ContributionGridState>({
+    rows: [],
+    weekCount: 1,
+    layoutMode: "weekStrip",
+  });
   const [isLoading, setIsLoading] = useState(true);
 
   const today = getTodayLocal(profile.timezone);
@@ -43,10 +73,10 @@ export function useContributionGrid() {
   useEffect(() => {
     let cancelled = false;
 
-    loadContributionWeeks(today, timezone, weekStartsOn)
+    loadContributionGrid(today, timezone, weekStartsOn)
       .then((result) => {
         if (!cancelled) {
-          setWeeks(result);
+          setGridState(result);
           setIsLoading(false);
         }
       })
@@ -81,18 +111,20 @@ export function useContributionGrid() {
 
   const refresh = useCallback(async () => {
     const currentToday = getTodayLocal(profile.timezone);
-    const result = await loadContributionWeeks(
+    const result = await loadContributionGrid(
       currentToday,
       profile.timezone,
       profile.weekStartsOn,
     );
-    setWeeks(result);
+    setGridState(result);
     setIsLoading(false);
   }, [profile.timezone, profile.weekStartsOn]);
 
   return {
-    weeks,
-    rows: weeks,
+    weeks: gridState.rows,
+    rows: gridState.rows,
+    weekCount: gridState.weekCount,
+    layoutMode: gridState.layoutMode,
     today,
     isLoading,
     refresh,

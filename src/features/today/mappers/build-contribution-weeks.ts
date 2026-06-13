@@ -2,7 +2,8 @@ import { DateTime } from "luxon";
 
 import type { ContributionWeekRow } from "../types/contribution-grid";
 
-const WEEKS_IN_GRID = 12;
+import { MAX_WEEKS_IN_GRID } from "./get-adaptive-week-count";
+
 const DAYS_IN_WEEK = 7;
 
 export function getWeekStart(isoDate: string, weekStartsOn: number): string {
@@ -20,10 +21,11 @@ export function getWeekStart(isoDate: string, weekStartsOn: number): string {
 export function getContributionDateRange(
   today: string,
   weekStartsOn: number,
+  weekCount: number = MAX_WEEKS_IN_GRID,
 ): { startDate: string; endDate: string } {
   const endWeekStart = getWeekStart(today, weekStartsOn);
   const startDate = DateTime.fromISO(endWeekStart)
-    .minus({ weeks: WEEKS_IN_GRID - 1 })
+    .minus({ weeks: weekCount - 1 })
     .toISODate();
 
   if (!startDate) {
@@ -33,15 +35,16 @@ export function getContributionDateRange(
   return { startDate, endDate: today };
 }
 
-/** GitHub-style layout: 7 weekday rows × 12 week columns (oldest → newest left to right). */
+/** GitHub-style layout: 7 weekday rows × N week columns (oldest → newest left to right). */
 export function buildContributionWeeks(
   today: string,
   weekStartsOn: number,
   worthCountsByDate: Record<string, number>,
+  weekCount: number = MAX_WEEKS_IN_GRID,
 ): ContributionWeekRow[] {
   const endWeekStart = getWeekStart(today, weekStartsOn);
   const gridWeekStart = DateTime.fromISO(endWeekStart)
-    .minus({ weeks: WEEKS_IN_GRID - 1 })
+    .minus({ weeks: weekCount - 1 })
     .toISODate();
 
   if (!gridWeekStart) {
@@ -53,7 +56,7 @@ export function buildContributionWeeks(
   for (let weekdayIndex = 0; weekdayIndex < DAYS_IN_WEEK; weekdayIndex += 1) {
     const weekdayRow: ContributionWeekRow = [];
 
-    for (let weekIndex = 0; weekIndex < WEEKS_IN_GRID; weekIndex += 1) {
+    for (let weekIndex = 0; weekIndex < weekCount; weekIndex += 1) {
       const date = DateTime.fromISO(gridWeekStart)
         .plus({ days: weekIndex * DAYS_IN_WEEK + weekdayIndex })
         .toISODate();
