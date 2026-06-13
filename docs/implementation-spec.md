@@ -1,7 +1,8 @@
 # Worthy — Implementation Spec
 
 > Progressive build plan with acceptance criteria and test strategy.  
-> Product context: [product-plan.md](./product-plan.md)
+> Product context: [product-plan.md](./product-plan.md)  
+> **Execution grouping:** [execution-plan.md](./execution-plan.md) — which slices ship together per milestone.
 
 ---
 
@@ -33,6 +34,8 @@
 | **E2E** | Full user flow on simulator/device (or web for subset). |
 
 **Dependency order:** Slice 0 → 1 → **1b** → 2 → 3 → 4 → 5 → 6 → 7. Slices 4 and 5 can run in parallel after Slice 3. Slice 1b must complete before Slice 2 (all UI strings use i18n from first screen).
+
+**Execution plans:** Slices are grouped into plans P01–P07 in [execution-plan.md](./execution-plan.md). Work one plan at a time (plan → build → verify → done).
 
 **Definition of done (every slice):**
 
@@ -100,7 +103,7 @@ e2e/today-swipe.yaml                                 # Maestro
 | NFR-0.1 | Add `expo-sqlite`, `drizzle-orm`, `drizzle-kit`, `zod`, `expo-localization`, `luxon`, `i18next`, `react-i18next` |
 | NFR-0.2 | Define Drizzle schema: `user_profile`, `schedule_block`, `hour_rating` matching product plan |
 | NFR-0.3 | Generate initial SQL migration via `drizzle-kit` |
-| NFR-0.4 | `src/common/db/client.ts` opens DB and runs migrations on app launch |
+| NFR-0.4 | `src/common/db/client.ts` exports Drizzle `db` singleton; migrations stay in `src/app/_layout.tsx` via `useMigrations` (see [execution-plan.md §6](./execution-plan.md#6-conventions-agreed)) |
 | NFR-0.5 | Seed default `user_profile` row on first launch (UUID, device timezone, `week_starts_on: 1`, `locale: null`) |
 | NFR-0.6 | All entity `id` fields are UUID v4 strings (`expo-crypto` `randomUUID`) |
 | NFR-0.7 | Audit columns (`created_at`, `updated_at`) stored as UTC ISO `…Z` |
