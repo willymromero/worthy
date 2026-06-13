@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 
 import { toUtcIso } from "@/common/utils/to-utc-iso";
 import { createUuid } from "@/common/utils/uuid";
-import { hourRating, userProfile } from "../../../../../db/schema";
+import { hourRating, scheduleBlock, userProfile } from "../../../../../db/schema";
 import { ensureProfile } from "../../ensure-profile";
 import { toHourRating } from "../../mappers/hour-rating";
 
@@ -27,6 +27,7 @@ describe("database integration", () => {
 
     expect(tables).toContain("user_profile");
     expect(tables).toContain("hour_rating");
+    expect(tables).toContain("schedule_block");
   });
 
   it("I-0.2 ensureProfile creates profile once; second call returns same id", async () => {
@@ -126,5 +127,23 @@ describe("database integration", () => {
 
     expect(profileCountAfter).toBe(profileCountBefore);
     expect(ratingCountAfter).toBe(ratingCountBefore);
+  });
+
+  it("AC-0.5 schedule_block.color rejects insert when null", async () => {
+    const { db } = createMigratedTestDb("ac-0-5");
+    const now = toUtcIso();
+
+    await expect(
+      db.insert(scheduleBlock).values({
+        id: createUuid(),
+        weekday: 1,
+        startHour: 7,
+        endHour: 8,
+        label: "Workout",
+        color: null as unknown as string,
+        createdAt: now,
+        updatedAt: now,
+      }),
+    ).rejects.toThrow();
   });
 });

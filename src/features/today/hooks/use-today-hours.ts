@@ -6,6 +6,8 @@ import { db } from "@/common/db/client";
 import { getTodayLocal } from "@/common/utils/date";
 
 import { getDayRatings } from "../api/get-day-ratings";
+import { getScheduleBlocksForWeekday } from "@/features/schedule/api/crud-schedule-block";
+import { getScheduleWeekday } from "@/features/schedule/mappers/get-schedule-weekday";
 import { computeDayProgress } from "../mappers/compute-day-progress";
 import { buildHourViewModels } from "../mappers/hour-to-view-model";
 import type { DayProgress, HourViewModel } from "../types/hour-rating";
@@ -22,7 +24,15 @@ async function loadTodayHours(
 ): Promise<{ hours: HourViewModel[]; progress: DayProgress }> {
   const instant = new Date();
   const ratings = await getDayRatings(db, date, timezone);
-  const hours = buildHourViewModels(date, timezone, ratings, instant);
+  const weekday = getScheduleWeekday(date, timezone);
+  const scheduleBlocks = await getScheduleBlocksForWeekday(db, weekday);
+  const hours = buildHourViewModels(
+    date,
+    timezone,
+    ratings,
+    instant,
+    scheduleBlocks,
+  );
   const progress = computeDayProgress(hours, date, timezone, instant);
 
   return { hours, progress };

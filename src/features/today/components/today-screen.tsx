@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { FlatList, Platform, Pressable, StyleSheet, View } from "react-native";
+import { useFocusEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -47,6 +48,12 @@ export function TodayScreen() {
   } = useTodayHours();
 
   const { rows, refresh: refreshContribution } = useContributionGrid();
+
+  useFocusEffect(
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
 
   const { rateHour } = useSwipeRating({
     date,

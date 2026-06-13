@@ -89,7 +89,7 @@ Update the **Plan registry** (§3) when status changes.
 | **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `done` | P03 |
 | **P04a** | [Swipe Direction Fade](#p04a--swipe-direction-fade) | 3 | F1 | `done` | P04 |
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `done` | P04 |
-| **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `backlog` | P04 |
+| **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `done` | P04 |
 | **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
 
@@ -98,9 +98,9 @@ Update the **Plan registry** (§3) when status changes.
 
 ### Current focus
 
-**Active:** P05b — Schedule — Planner (`backlog`)
+**Active:** P06 — Data — Backup (`backlog`)
 
-**Next up:** P05b (P05a heatmap complete)
+**Next up:** P06 (P05b schedule planner complete)
 
 ---
 
@@ -159,7 +159,7 @@ flowchart TD
 **Exit criteria**
 
 - [x] AC-0.1 through AC-0.4, AC-0.6 (see implementation spec)
-- [x] AC-0.5 deferred until `schedule_block` table (P05b) unless table added early
+- [x] AC-0.5 (`schedule_block.color` NOT NULL — completed in P05b)
 - [x] I-0.1–I-0.5 integration tests pass
 - [x] U-0.1–U-0.3 unit tests pass
 - [x] E2E-0.1 app launches without SQLite error
@@ -361,9 +361,9 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-5.1–AC-5.6
-- [ ] E2E-4 (block with color → chip on hour row)
-- [ ] AC-0.5 if `schedule_block` was deferred from P01
+- [x] AC-5.1–AC-5.6
+- [x] E2E-4 (block with color → chip on hour row)
+- [x] AC-0.5 if `schedule_block` was deferred from P01
 
 **Parallel:** May run alongside P05a after P04.
 
@@ -475,6 +475,7 @@ Skip: refactors, internal-only chores, commit-level noise.
 | 2026-06-12 | P03 marked `done` — two-tab app shell, themed placeholders, locale-formatted date |
 | 2026-06-12 | P04 marked `done` — hour list swipe loop, daily hour grid, progress counter, hourly swipe modal |
 | 2026-06-12 | P04a marked `done` — progressive swipe direction tint on hour cards |
+| 2026-06-12 | P05b marked `done` — weekly schedule blocks, color picker, Today hour chips (F4, F5) |
 
 ---
 

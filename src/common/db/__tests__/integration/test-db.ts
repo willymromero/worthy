@@ -6,11 +6,25 @@ import { drizzle } from "drizzle-orm/better-sqlite3";
 
 import * as schema from "../../../../../db/schema";
 
-export function readMigrationSql(): string {
-  return fs.readFileSync(
-    path.join(process.cwd(), "drizzle/0000_initial.sql"),
-    "utf-8",
-  );
+const MIGRATIONS_DIR = path.join(process.cwd(), "drizzle");
+
+export function readMigrationSql(filename?: string): string {
+  if (filename) {
+    return fs.readFileSync(path.join(MIGRATIONS_DIR, filename), "utf-8");
+  }
+
+  return readAllMigrationSql();
+}
+
+export function readAllMigrationSql(): string {
+  const journalPath = path.join(MIGRATIONS_DIR, "meta/_journal.json");
+  const journal = JSON.parse(fs.readFileSync(journalPath, "utf-8")) as {
+    entries: { tag: string }[];
+  };
+
+  return journal.entries
+    .map((entry) => fs.readFileSync(path.join(MIGRATIONS_DIR, `${entry.tag}.sql`), "utf-8"))
+    .join("\n--> statement-breakpoint\n");
 }
 
 export function splitMigrationStatements(sql: string): string[] {
@@ -21,7 +35,7 @@ export function splitMigrationStatements(sql: string): string[] {
 }
 
 export function applyMigrationSql(sqlite: Database.Database, sql?: string) {
-  const migrationSql = sql ?? readMigrationSql();
+  const migrationSql = sql ?? readAllMigrationSql();
   const statements = splitMigrationStatements(migrationSql);
 
   for (const statement of statements) {

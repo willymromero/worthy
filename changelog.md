@@ -23,11 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **P03 — App Shell**: two-tab navigation (Today / Schedule), themed placeholder screens, locale-formatted date on Today tab
 - **P04 — Today core loop**: hour list (00:00 → now), swipe left/right ratings with persistence, daily hour grid, progress counter, hourly swipe modal
 - **P05a — Today heatmap**: 12-week contribution grid (gray → green by worth hours; no red)
+- **P05b — Schedule planner**: `schedule_block` CRUD, weekly grid + color picker on Schedule tab, block chips on Today hour rows (F4, F5)
 - Unit tests for `ScreenContentColumn`, `getScrollIndicatorStyle`, and `findFirstUnratedHourIndex` (Today scroll layout)
 
 ### Changed
 
 - **Today scroll layout**: vertical scroll indicator sits at screen edge; content padding moved into `ScreenContentColumn` wrapper
+- `schedule_block` Drizzle migration (`drizzle/0001_unknown_tomas.sql`); integration test helper applies all migrations
 - **Swipe feedback**: hour cards fade green/red while dragging to preview worth/not-worth direction (P04a)
 - `src/app/_layout.tsx` — migration → profile seed → timezone sync → i18n → tabs gate via `useAppDbReady`; `GestureHandlerRootView` for swipe gestures
 - `src/app/explore.tsx` → `src/app/schedule.tsx`; tab labels via i18n (`tabs.today`, `tabs.schedule`)

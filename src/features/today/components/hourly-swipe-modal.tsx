@@ -71,6 +71,7 @@ export function HourlySwipeModal({
                 hour={current.hour}
                 state={current.state}
                 isCurrentHour={current.isCurrentHour}
+                blocks={current.blocks}
                 compact
                 onRate={(worth) => {
                   void onRateHour(current.hour, worth);

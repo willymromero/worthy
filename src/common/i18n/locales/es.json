@@ -34,8 +34,39 @@
   },
   "schedule": {
     "title": "Horario semanal",
+    "gridHint": "Toca una celda para agregar o editar un bloque",
     "export": "Exportar respaldo",
-    "import": "Importar respaldo"
+    "import": "Importar respaldo",
+    "presets": {
+      "sleep": "Dormir",
+      "workout": "Ejercicio",
+      "study": "Estudio",
+      "work": "Trabajo",
+      "meals": "Comidas",
+      "free": "Tiempo libre"
+    },
+    "weekdays": {
+      "0": "Dom",
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Mié",
+      "4": "Jue",
+      "5": "Vie",
+      "6": "Sáb"
+    },
+    "editor": {
+      "createTitle": "Nuevo bloque",
+      "editTitle": "Editar bloque",
+      "label": "Etiqueta",
+      "startHour": "Inicio",
+      "endHour": "Fin",
+      "color": "Color",
+      "customColor": "Color hex personalizado",
+      "save": "Guardar",
+      "delete": "Eliminar",
+      "cancel": "Cancelar",
+      "invalidColor": "El color debe ser hex #RRGGBB"
+    }
   },
   "onboarding": {
     "honest1": "Cada hora cuenta. Desliza a la derecha si valió la pena.",

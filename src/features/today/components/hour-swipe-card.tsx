@@ -19,7 +19,8 @@ import {
   getCommittedTintColor,
   getSwipeTintColor,
 } from "../mappers/get-swipe-tint-color";
-import type { HourRatingState } from "../types/hour-rating";
+import type { HourBlockChip, HourRatingState } from "../types/hour-rating";
+import { BlockChipRow } from "@/features/schedule/components/block-chip";
 
 const SWIPE_THRESHOLD = 80;
 
@@ -27,6 +28,7 @@ type HourSwipeCardProps = {
   hour: number;
   state: HourRatingState;
   isCurrentHour?: boolean;
+  blocks?: HourBlockChip[];
   onRate: (worth: boolean) => void;
   compact?: boolean;
 };
@@ -35,6 +37,7 @@ export function HourSwipeCard({
   hour,
   state,
   isCurrentHour = false,
+  blocks = [],
   onRate,
   compact = false,
 }: HourSwipeCardProps) {
@@ -124,6 +127,8 @@ export function HourSwipeCard({
               </ThemedText>
             ) : null}
           </View>
+
+          <BlockChipRow blocks={blocks} />
 
           {state === "unrated" ? (
             <ThemedText type="small" themeColor="textSecondary" style={styles.swipeHint}>

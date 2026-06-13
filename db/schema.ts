@@ -27,3 +27,18 @@ export const hourRating = sqliteTable(
   },
   (table) => [unique().on(table.date, table.hour, table.timezone)],
 );
+
+/**
+ * Recurring weekly plan block (Slice 5 — Schedule Planner).
+ * `weekday` 0=Sun … 6=Sat; `end_hour` exclusive (wrap when end < start).
+ */
+export const scheduleBlock = sqliteTable("schedule_block", {
+  id: text("id").primaryKey(),
+  weekday: int("weekday").notNull(),
+  startHour: int("start_hour").notNull(),
+  endHour: int("end_hour").notNull(),
+  label: text("label").notNull(),
+  color: text("color").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});

@@ -17,6 +17,7 @@ export function HourListRow({ hour, onRate }: HourListRowProps) {
         hour={hour.hour}
         state={hour.state}
         isCurrentHour={hour.isCurrentHour}
+        blocks={hour.blocks}
         onRate={onRate}
       />
     </View>

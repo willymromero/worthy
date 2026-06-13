@@ -34,8 +34,39 @@
   },
   "schedule": {
     "title": "Weekly Schedule",
+    "gridHint": "Tap a cell to add or edit a block",
     "export": "Export backup",
-    "import": "Import backup"
+    "import": "Import backup",
+    "presets": {
+      "sleep": "Sleep",
+      "workout": "Workout",
+      "study": "Study",
+      "work": "Work",
+      "meals": "Meals",
+      "free": "Free time"
+    },
+    "weekdays": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "editor": {
+      "createTitle": "New block",
+      "editTitle": "Edit block",
+      "label": "Label",
+      "startHour": "Start",
+      "endHour": "End",
+      "color": "Color",
+      "customColor": "Custom hex color",
+      "save": "Save",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "invalidColor": "Color must be #RRGGBB hex"
+    }
   },
   "onboarding": {
     "honest1": "Every hour counts. Swipe right if it was worth it.",

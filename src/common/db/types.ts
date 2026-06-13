@@ -16,3 +16,14 @@ export type HourRating = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type ScheduleBlock = {
+  id: string;
+  weekday: number;
+  startHour: number;
+  endHour: number;
+  label: string;
+  color: string;
+  createdAt: string;
+  updatedAt: string;
+};
