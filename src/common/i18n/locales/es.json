@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "today": "Hoy",
+    "schedule": "Horario"
+  },
+  "today": {
+    "title": "Hoy",
+    "progress": "{{rated}} / {{total}} horas calificadas",
+    "rateHours": "Calificar horas",
+    "rateHoursLeft": "Calificar horas · {{count}} restantes",
+    "hoursLeft_one": "{{count}} hora restante",
+    "hoursLeft_other": "{{count}} horas restantes",
+    "worth": "Valió la pena",
+    "notWorth": "No valió la pena",
+    "now": "ahora"
+  },
+  "schedule": {
+    "title": "Horario semanal",
+    "export": "Exportar respaldo",
+    "import": "Importar respaldo"
+  },
+  "onboarding": {
+    "honest1": "Cada hora cuenta. Desliza a la derecha si valió la pena.",
+    "honest2": "Desliza a la izquierda si no valió. ¿No estás seguro? Desliza a la izquierda. La honestidad empieza aquí.",
+    "rateModes": "Califica las horas en la lista — o toca Calificar horas para ir una por una.",
+    "planVsTruth": "Los planes te guían. Los deslizamientos dicen la verdad."
+  },
+  "errors": {
+    "database": "Error de base de datos: {{message}}",
+    "migrating": "La migración está en progreso...",
+    "seeding": "Configurando perfil..."
+  }
+}

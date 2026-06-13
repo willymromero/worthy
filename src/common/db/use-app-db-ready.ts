@@ -5,16 +5,18 @@ import migrations from "../../../drizzle/migrations";
 
 import { db } from "./client";
 import { ensureProfile } from "./ensure-profile";
+import { syncProfileTimezone } from "./sync-profile-timezone";
+import type { UserProfile } from "./types";
 
 export type AppDbReadyState =
   | { status: "migrating" }
   | { status: "migrationError"; error: Error }
   | { status: "seeding" }
-  | { status: "ready" };
+  | { status: "ready"; profile: UserProfile };
 
 export function useAppDbReady(): AppDbReadyState {
   const { success, error } = useMigrations(db, migrations);
-  const [profileReady, setProfileReady] = useState(false);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [seedError, setSeedError] = useState<Error | null>(null);
 
   useEffect(() => {
@@ -25,9 +27,10 @@ export function useAppDbReady(): AppDbReadyState {
     let cancelled = false;
 
     ensureProfile(db)
-      .then(() => {
+      .then(() => syncProfileTimezone(db))
+      .then((syncedProfile) => {
         if (!cancelled) {
-          setProfileReady(true);
+          setProfile(syncedProfile);
         }
       })
       .catch((err: unknown) => {
@@ -53,9 +56,9 @@ export function useAppDbReady(): AppDbReadyState {
     return { status: "migrating" };
   }
 
-  if (!profileReady) {
+  if (!profile) {
     return { status: "seeding" };
   }
 
-  return { status: "ready" };
+  return { status: "ready", profile };
 }

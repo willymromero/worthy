@@ -7,5 +7,6 @@ jest.mock("expo-crypto", () => {
 });
 
 jest.mock("expo-localization", () => ({
-  getCalendars: () => [{ timeZone: "America/New_York" }],
+  getCalendars: jest.fn(() => [{ timeZone: "America/New_York" }]),
+  getLocales: () => [{ languageCode: "en", languageTag: "en-US" }],
 }));

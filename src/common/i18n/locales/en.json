@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "today": "Today",
+    "schedule": "Schedule"
+  },
+  "today": {
+    "title": "Today",
+    "progress": "{{rated}} / {{total}} hours rated",
+    "rateHours": "Rate hours",
+    "rateHoursLeft": "Rate hours · {{count}} left",
+    "hoursLeft_one": "{{count}} hour left",
+    "hoursLeft_other": "{{count}} hours left",
+    "worth": "Worth it",
+    "notWorth": "Not worth",
+    "now": "now"
+  },
+  "schedule": {
+    "title": "Weekly Schedule",
+    "export": "Export backup",
+    "import": "Import backup"
+  },
+  "onboarding": {
+    "honest1": "Every hour counts. Swipe right if it was worth it.",
+    "honest2": "Swipe left if it wasn't. Not sure? Swipe left. Honesty starts here.",
+    "rateModes": "Rate hours in the list — or tap Rate hours to go one by one.",
+    "planVsTruth": "Plans guide you. Swipes tell the truth."
+  },
+  "errors": {
+    "database": "Database error: {{message}}",
+    "migrating": "Migration is in progress...",
+    "seeding": "Setting up profile..."
+  }
+}

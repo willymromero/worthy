@@ -84,7 +84,7 @@ Update the **Plan registry** (§3) when status changes.
 | Plan | Name | Slices | Features | Status | Depends on |
 | ---- | ---- | ------ | -------- | ------ | ---------- |
 | **P01** | [Foundation — Database](#p01--foundation--database) | 0 | NFR | `done` | — |
-| **P02** | [Foundation — Platform](#p02--foundation--platform) | 1, 1b | F10 (infra) | `backlog` | P01 |
+| **P02** | [Foundation — Platform](#p02--foundation--platform) | 1, 1b | F10 (infra) | `done` | P01 |
 | **P03** | [App Shell](#p03--app-shell) | 2 | — | `backlog` | P02 |
 | **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `backlog` | P03 |
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `backlog` | P04 |
@@ -97,9 +97,9 @@ Update the **Plan registry** (§3) when status changes.
 
 ### Current focus
 
-**Active:** P02 — Foundation — Platform (`backlog`)
+**Active:** P03 — App Shell (`backlog`)
 
-**Next up:** P02 — Foundation — Platform (timezone + i18n)
+**Next up:** P03 — App Shell (two-tab navigation scaffold)
 
 ---
 
@@ -201,9 +201,9 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-1.1–AC-1.6, AC-1b.1–AC-1b.6
-- [ ] U-1.x, U-1b.x, I-1.1, I-1b.1 pass
-- [ ] Rule locked: no hardcoded UI strings after this plan
+- [x] AC-1.1–AC-1.6, AC-1b.1–AC-1b.6
+- [x] U-1.x, U-1b.x, I-1.1, I-1b.1 pass
+- [x] Rule locked: no hardcoded UI strings after this plan
 
 **Can parallelize within plan:** Slice 1 and 1b may be built in parallel by different tasks, but both must finish before P03.
 
