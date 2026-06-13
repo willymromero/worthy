@@ -1,35 +1,36 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
 import { useColorScheme } from "react-native";
 
-import { drizzle } from "drizzle-orm/expo-sqlite";
-import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
-import * as SQLite from "expo-sqlite";
-import migrations from "../../drizzle/migrations";
-
 import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import AppTabs from "@/components/app-tabs";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-
-const expo = SQLite.openDatabaseSync("db.db");
-const db = drizzle(expo);
+import { useAppDbReady } from "@/common/db/use-app-db-ready";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  const { success, error } = useMigrations(db, migrations);
+  const dbState = useAppDbReady();
 
-  if (error) {
+  if (dbState.status === "migrationError") {
     return (
       <ThemedView>
-        <ThemedText>Migration error: {error.message}</ThemedText>
+        <ThemedText>Database error: {dbState.error.message}</ThemedText>
       </ThemedView>
     );
   }
 
-  if (!success) {
+  if (dbState.status === "migrating") {
     return (
       <ThemedView>
         <ThemedText>Migration is in progress...</ThemedText>
+      </ThemedView>
+    );
+  }
+
+  if (dbState.status === "seeding") {
+    return (
+      <ThemedView>
+        <ThemedText>Setting up profile...</ThemedText>
       </ThemedView>
     );
   }
