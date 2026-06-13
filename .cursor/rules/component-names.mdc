@@ -1,0 +1,60 @@
+---
+description: Use named component exports; default exports only in src/app routes
+globs: src/**/*
+alwaysApply: false
+---
+
+# Component Exports
+
+Use **named exports** for all components. Reserve **default exports** for Expo Router screen files in `src/app/`.
+
+## Named components
+
+```tsx
+// ✅ GOOD
+export function Hero() {
+  return <ThemedView>...</ThemedView>;
+}
+
+// ❌ BAD — default export outside src/app
+export default function Hero() {
+  return <ThemedView>...</ThemedView>;
+}
+```
+
+Prefer `export function ComponentName` over `const ComponentName = () =>` unless a const is required (e.g. `forwardRef`).
+
+## Default exports in `src/app` only
+
+Expo Router requires a default export per route file:
+
+```tsx
+// ✅ GOOD — src/app/index.tsx
+export default function HomeScreen() {
+  return <Hero />;
+}
+```
+
+Route files should stay thin: compose feature components, avoid heavy logic.
+
+```tsx
+// ✅ GOOD — src/features/home/components/hero.tsx
+export function Hero() { ... }
+
+// ✅ GOOD — src/app/index.tsx
+import { Hero } from '@/features/home/components/hero';
+
+export default function HomeScreen() {
+  return <Hero />;
+}
+```
+
+## Importing components
+
+Import named components with braces:
+
+```tsx
+import { Hero } from '@/features/home/components/hero';
+```
+
+Do not add default exports to `src/components`, `src/features`, or `src/common` — even for "entry" components like tab layouts.

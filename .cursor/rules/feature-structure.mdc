@@ -1,0 +1,77 @@
+---
+description: Feature-based folder layout under src/features and src/common
+globs: src/**/*
+alwaysApply: false
+---
+
+# Feature-Based Project Structure
+
+Organize domain code by feature under `src/features`. Keep cross-feature utilities in `src/common`.
+
+## Feature layout
+
+Each feature (or sub-module) owns these scoped directories:
+
+```
+src/features/<feature-name>/
+  hooks/
+  components/
+  api/
+  types/
+  models/
+  mappers/
+```
+
+Only add directories that the feature actually needs — do not create empty folders.
+
+## Sub-modules
+
+Features may nest sub-modules when a domain splits into related parts:
+
+```
+src/features/feature-a/
+  hooks/
+  components/
+  ...
+  a-1/
+    hooks/
+    components/
+    api/
+    types/
+    models/
+    mappers/
+  a-2/
+    hooks/
+    components/
+    ...
+```
+
+Sub-modules follow the same directory conventions as top-level features.
+
+## Shared code (`src/common`)
+
+Put code here when it is **not owned by a single feature** but is reused across features:
+
+- generic hooks, components, utilities
+- shared types or helpers with no feature coupling
+
+```tsx
+// ❌ BAD — feature-specific logic in common
+src/common/api/user-profile.ts
+
+// ✅ GOOD — lives with the feature
+src/features/user-profile/api/get-profile.ts
+
+// ✅ GOOD — truly shared utility
+src/common/utils/format-date.ts
+```
+
+## Imports
+
+- Feature code imports from its own directories first.
+- Import from other features only through their public surface (barrel exports or explicit paths) — avoid deep internal paths.
+- Import from `src/common` for shared, non-feature code.
+
+## What stays outside features
+
+Keep app shell and global infrastructure at the `src/` root (e.g. `src/app/` for routes, `src/constants/` for theme tokens). New domain logic belongs in `src/features/<name>/`.

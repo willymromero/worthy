@@ -1,0 +1,64 @@
+---
+description: Use ThemedText, ThemedView, and theme tokens for light/dark support
+globs: **/*.tsx
+alwaysApply: false
+---
+
+# Use Themed Components
+
+Prefer themed components and theme tokens so UI adapts to light and dark mode automatically.
+
+## Text and backgrounds
+
+Use `ThemedText` and `ThemedView` instead of raw `Text` / `View` with hardcoded colors.
+
+```tsx
+// ❌ BAD
+<Text style={{ color: '#000' }}>Hello</Text>
+<View style={{ backgroundColor: '#F0F0F3' }} />
+
+// ✅ GOOD
+<ThemedText>Hello</ThemedText>
+<ThemedView type="backgroundElement" />
+```
+
+Import from `@/components/themed-text` and `@/components/themed-view`.
+
+## Typography
+
+Use `ThemedText` `type` presets instead of duplicating font styles:
+
+- `title`, `subtitle` — headings
+- `default`, `small`, `smallBold` — body copy
+- `link`, `linkPrimary` — links
+- `code` — monospace snippets
+
+Override color with `themeColor` when needed (e.g. `themeColor="textSecondary"`).
+
+## Theme colors
+
+Background and text colors come from `@/constants/theme` via `ThemeColor`:
+
+- `text`, `textSecondary`
+- `background`, `backgroundElement`, `backgroundSelected`
+
+Pass them to `ThemedView` with `type` or to `ThemedText` with `themeColor`.
+
+## Dynamic colors (icons, tint, etc.)
+
+When a primitive needs a color value (not a component), use `useTheme()`:
+
+```tsx
+const theme = useTheme();
+<SymbolView tintColor={theme.text} />
+```
+
+Do not call `useColorScheme()` and branch on `Colors.light` / `Colors.dark` manually in screens and components — use `useTheme()` instead.
+
+## Layout-only Views
+
+Plain `View` is fine for layout wrappers with no background or text color. Use `ThemedView` when the surface should follow the theme.
+
+## Spacing and layout constants
+
+Use `Spacing`, `MaxContentWidth`, and `BottomTabInset` from `@/constants/theme` for consistent layout — not magic numbers.
