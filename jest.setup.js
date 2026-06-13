@@ -1,3 +1,5 @@
+jest.mock("@/global.css", () => ({}));
+
 jest.mock("expo-crypto", () => {
   const { randomUUID } = require("crypto");
 

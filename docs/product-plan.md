@@ -98,6 +98,7 @@
 | F10 | Internationalization (i18n)                | Global                   | P0       |
 | F7  | Past-day review & edit swipes                | Today                    | P1       |
 | F8  | Week-at-a-glance schedule view               | Schedule                 | P1       |
+| F11 | Today header parallax (collapsing heatmap)    | Today                    | P1       |
 | F9  | Streak & stats summary                       | Schedule                 | P2       |
 
 ---
@@ -191,7 +192,9 @@ Rating an hour always means the same thing, whether the user swipes **in the lis
 
 **Layout (v1)**
 
-- **Rows:** weeks (7 columns per `weekStartsOn` — Monday start default).
+- **Rows:** weekdays (7 rows per `weekStartsOn` — Monday start default).
+- **Columns:** weeks (12 columns; oldest → newest, left to right).
+- **Orientation:** GitHub-style — **wider than tall**; horizontally scrollable when columns exceed viewport width.
 - **Cells:** one calendar day each.
 - **Metric:** `worthCount` = number of hours swiped **worth** (`worth: true`) that day.
 
@@ -217,6 +220,13 @@ Rating an hour always means the same thing, whether the user swipes **in the lis
 **Today highlight**
 
 - Today's cell has a distinct border or ring.
+
+**Scroll & parallax (P1 — F11)**
+
+- Today tab uses a **single scroll surface**: header, heatmap, daily hour grid, progress, and rate button live in the list header; hour rows scroll beneath.
+- As the user scrolls down into the hour list, the header zone **collapses with parallax** — title/date and heatmap shrink or fade so the primary swipe surface gains space.
+- Collapsed state keeps a **compact heatmap strip** (or title + today cell indicator) visible; full heatmap expands again on scroll to top.
+- Implemented with `react-native-reanimated` (already in stack); respect **Reduce Motion** / `prefers-reduced-motion` (skip or minimize animation).
 
 ---
 
@@ -304,7 +314,9 @@ Each row is a self-contained swipe target:
 
 **Scroll behavior**
 
+- **v1:** Single `FlatList` on Today tab — `ListHeaderComponent` holds title, heatmap, hour grid, progress, and rate button; hour rows are list items (no nested scroll).
 - On open, auto-scroll to the **first unrated hour** (or current hour if all prior are rated).
+- **P1 (F11):** Parallax collapse of header/heatmap while scrolling hour list (see §6.2, F11).
 - Pull-to-refresh not needed (local DB); list reacts to live clock for new hour rows.
 
 ---
@@ -353,6 +365,40 @@ Each row is a self-contained swipe target:
 | Data | Same `hour_rating` record | Same `hour_rating` record |
 
 Both modes read and write the same data. Rating in one mode updates the other instantly.
+
+---
+
+### 6.3c F11 — Today Header Parallax
+
+**Purpose:** Keep the Today tab focused on hour swiping while preserving at-a-glance history. The heatmap and header **yield space** as the user scrolls into the hour list instead of permanently occupying the top half of the screen.
+
+**Prerequisites (v1 baseline — shipped)**
+
+- Single scroll surface: one `FlatList` with `ListHeaderComponent` (title, heatmap, hour grid, progress, rate button) + hour rows as items.
+- No nested `ScrollView` / `FlatList` on Today tab.
+
+**Parallax behavior (P1)**
+
+| Scroll position | Header / heatmap | Hour list |
+| --------------- | ---------------- | --------- |
+| Top (offset ≈ 0) | Full size — title, date, 7×12 heatmap, hour grid, progress, rate button | First rows visible below header |
+| Scrolling down | Title + heatmap **shrink and fade** with parallax (Reanimated `useAnimatedScrollHandler` or equivalent) | Gains vertical space; primary interaction |
+| Collapsed | **Compact strip** — e.g. section title + mini heatmap or today-only indicator; progress + rate button may pin or stay in header | Dominant viewport |
+
+**Rules**
+
+- Parallax is **visual only** — no data or rating logic changes.
+- Hour list swipe targets remain fully interactive while header animates.
+- **Reduce Motion:** when system accessibility setting is on, use instant collapse (no parallax interpolation) or disable collapse animation.
+- Heatmap horizontal scroll still works when header is expanded; collapsed strip may tap-through to expand (optional P1).
+
+**UI placement**
+
+- Applies to Today tab only (`TodayScreen`); Schedule tab unchanged.
+
+**Deferred**
+
+- Tab bar scroll-edge blur coordination (native `NativeTabs` transparency) — separate from F11; optional polish.
 
 ---
 
@@ -1091,11 +1137,14 @@ Follow `.cursor/rules/themed-components.mdc`:
 
 ### 9.1 Today Tab Layout (wireframe)
 
+**Expanded (scroll at top)**
+
 ```
 ┌─────────────────────────────────────┐
 │  Today · Fri Jun 12                 │
 ├─────────────────────────────────────┤
-│  [Week/month heatmap — gray+green]  │  ← per day; no red
+│  Last 12 weeks                      │
+│  [Heatmap 7 rows × 12 cols →]       │  ← gray+green; horizontal scroll
 ├─────────────────────────────────────┤
 │  [Daily hour grid: 24 cells]        │  ← each hour gray/green/red
 │   ░ ░ ▓ ▓ ░ ▓ ▓ ▓ ░ ░ ▓ ░ ▓ ▓ ░   │     ░=gray ▓=green ▒=red
@@ -1105,12 +1154,20 @@ Follow `.cursor/rules/themed-components.mdc`:
 ├─────────────────────────────────────┤
 │  06:00 – 06:59  Workout      ✓      │
 │  07:00 – 07:59  Workout      ✓      │
-│  08:00 – 08:59               ✗      │
-│  09:00 – 09:59  ● Deep Work  ← →   │  ← ● = block color chip
+│  ...                                │  ← single FlatList scroll
+│  14:00 – 14:59  now           ← →   │
+└─────────────────────────────────────┘
+```
+
+**Collapsed (P1 — F11 parallax, user scrolled into hour list)**
+
+```
+┌─────────────────────────────────────┐
+│  Today · [mini heatmap strip]       │  ← parallax-shrunk header
+├─────────────────────────────────────┤
+│  09:00 – 09:59  ● Deep Work  ← →   │
 │  10:00 – 10:59               ← →   │
-│  ...                                │
-│  14:00 – 14:59  now           ← →   │  ← current hour
-│  (15:00+ not shown yet)             │
+│  ...                                │  ← hour list uses most of screen
 └─────────────────────────────────────┘
 ```
 
@@ -1202,6 +1259,7 @@ All copy lives in `onboarding` i18n keys (not hardcoded). English examples:
 
 - [ ] Past-day picker on Today tab
 - [ ] Edit existing ratings
+- [ ] **Today header parallax (F11)** — collapsing heatmap/title on hour-list scroll; Reduce Motion support
 - [ ] Empty states, onboarding
 - [ ] Haptics on swipe ( `expo-haptics` )
 - [ ] Stats / streaks (P2)
@@ -1254,7 +1312,8 @@ All copy lives in `onboarding` i18n keys (not hardcoded). English examples:
 | **Rating / Swipe**    | User judgment: worth (`true`) or not worth (`false`)          |
 | **Block**             | Recurring planned activity on a weekday + hour range, with user-chosen color |
 | **Block color**       | `#RRGGBB` hex set via color picker; shown on week grid and hour list chips   |
-| **Contribution grid** | Week/month: one cell per **day** — gray (no swipes) → green 1–24 by `worthCount`; no red |
+| **Contribution grid** | Week/month: one cell per **day** — gray (no swipes) → green 1–24 by `worthCount`; no red; 7 weekday rows × horizontal week columns |
+| **Header parallax**   | P1 (F11): Today tab header/heatmap collapses with scroll so hour list gains space |
 | **Daily hour grid**   | One cell per **hour** — gray (unrated), green (worth), red (not worth) |
 | **Backup**            | Versioned JSON file containing profile, schedule, and ratings |
 | **Locale**            | BCP 47 language tag (e.g. `en`, `es`) for UI translations       |

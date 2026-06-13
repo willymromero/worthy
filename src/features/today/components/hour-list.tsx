@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { FlatList, StyleSheet } from "react-native";
 
 import { Spacing } from "@/constants/theme";
 
+import { useScrollToFirstUnratedHour } from "../hooks/use-scroll-to-first-unrated-hour";
 import type { HourViewModel } from "../types/hour-rating";
 import { HourListRow } from "./hour-list-row";
 
@@ -13,24 +14,7 @@ type HourListProps = {
 
 export function HourList({ hours, onRateHour }: HourListProps) {
   const listRef = useRef<FlatList<HourViewModel>>(null);
-  const hasScrolledRef = useRef(false);
-
-  useEffect(() => {
-    if (hasScrolledRef.current || hours.length === 0) {
-      return;
-    }
-
-    const firstUnratedIndex = hours.findIndex((hour) => hour.state === "unrated");
-
-    if (firstUnratedIndex >= 0) {
-      listRef.current?.scrollToIndex({
-        index: firstUnratedIndex,
-        animated: false,
-        viewPosition: 0.3,
-      });
-      hasScrolledRef.current = true;
-    }
-  }, [hours]);
+  const { handleScrollToIndexFailed } = useScrollToFirstUnratedHour(hours, listRef);
 
   return (
     <FlatList
@@ -38,19 +22,7 @@ export function HourList({ hours, onRateHour }: HourListProps) {
       data={hours}
       keyExtractor={(item) => String(item.hour)}
       contentContainerStyle={styles.listContent}
-      onScrollToIndexFailed={() => {
-        // Retry after layout when list is not measured yet.
-        setTimeout(() => {
-          const firstUnratedIndex = hours.findIndex((hour) => hour.state === "unrated");
-          if (firstUnratedIndex >= 0) {
-            listRef.current?.scrollToIndex({
-              index: firstUnratedIndex,
-              animated: false,
-              viewPosition: 0.3,
-            });
-          }
-        }, 100);
-      }}
+      onScrollToIndexFailed={handleScrollToIndexFailed}
       renderItem={({ item }) => (
         <HourListRow
           hour={item}

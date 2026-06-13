@@ -23,6 +23,13 @@
       "progress": "{{current}} de {{total}}",
       "allRated": "Todas las horas calificadas",
       "done": "Listo"
+    },
+    "heatmap": {
+      "title": "Últimas 12 semanas",
+      "unrated": "Sin horas que valieron la pena",
+      "worthHours_one": "{{count}} hora que valió la pena",
+      "worthHours_other": "{{count}} horas que valieron la pena",
+      "today": "Hoy"
     }
   },
   "schedule": {

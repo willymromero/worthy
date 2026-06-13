@@ -23,6 +23,13 @@
       "progress": "{{current}} of {{total}}",
       "allRated": "All hours rated",
       "done": "Done"
+    },
+    "heatmap": {
+      "title": "Last 12 weeks",
+      "unrated": "No worth hours",
+      "worthHours_one": "{{count}} worth hour",
+      "worthHours_other": "{{count}} worth hours",
+      "today": "Today"
     }
   },
   "schedule": {

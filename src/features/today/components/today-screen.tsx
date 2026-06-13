@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { FlatList, Platform, Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -8,19 +8,32 @@ import { ThemedView } from "@/components/themed-view";
 import { useAppProfile } from "@/common/app/AppProfileContext";
 import { getTodayLocal } from "@/common/utils/date";
 import { formatLocaleDate } from "@/common/utils/timezone";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import {
+  BottomTabInset,
+  getScrollIndicatorStyle,
+  ScreenContentColumn,
+  Spacing,
+} from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 import { DayProgress } from "./day-progress";
+import { ContributionGrid } from "./contribution-grid";
 import { HourDayGrid } from "./hour-day-grid";
-import { HourList } from "./hour-list";
+import { HourListRow } from "./hour-list-row";
 import { HourlySwipeModal } from "./hourly-swipe-modal";
+import { useContributionGrid } from "../hooks/use-contribution-grid";
+import { useScrollToFirstUnratedHour } from "../hooks/use-scroll-to-first-unrated-hour";
 import { useSwipeRating } from "../hooks/use-swipe-rating";
 import { useTodayHours } from "../hooks/use-today-hours";
+import type { HourViewModel } from "../types/hour-rating";
 
 export function TodayScreen() {
   const { t, i18n } = useTranslation();
+  const colorScheme = useColorScheme();
   const profile = useAppProfile();
   const [modalVisible, setModalVisible] = useState(false);
+  const listRef = useRef<FlatList<HourViewModel>>(null);
+  const scrollIndicatorStyle = getScrollIndicatorStyle(colorScheme);
 
   const {
     date,
@@ -33,6 +46,8 @@ export function TodayScreen() {
     refresh,
   } = useTodayHours();
 
+  const { rows, refresh: refreshContribution } = useContributionGrid();
+
   const { rateHour } = useSwipeRating({
     date,
     timezone,
@@ -42,12 +57,21 @@ export function TodayScreen() {
     refresh,
   });
 
+  const { handleScrollToIndexFailed } = useScrollToFirstUnratedHour(hours, listRef);
+
   const handleRateHour = useCallback(
     async (hour: number, worth: boolean) => {
       await rateHour(hour, worth);
+      await refreshContribution();
     },
-    [rateHour],
+    [rateHour, refreshContribution],
   );
+
+  const handleDayPress = useCallback((selectedDate: string) => {
+    if (__DEV__) {
+      console.log("[heatmap] day selected:", selectedDate);
+    }
+  }, []);
 
   const today = getTodayLocal(profile.timezone);
   const formattedDate = formatLocaleDate(today, i18n.language);
@@ -56,9 +80,9 @@ export function TodayScreen() {
       ? t("today.rateHoursLeft", { count: unratedCount })
       : t("today.rateHours");
 
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+  const listHeader = useMemo(
+    () => (
+      <View style={[ScreenContentColumn, styles.listHeader]}>
         <View style={styles.header}>
           <ThemedText type="title" style={styles.title}>
             {t("today.title")}
@@ -67,6 +91,10 @@ export function TodayScreen() {
             {formattedDate}
           </ThemedText>
         </View>
+
+        <ContributionGrid rows={rows} onDayPress={handleDayPress} />
+
+        <HourDayGrid hours={hours} />
 
         <DayProgress progress={progress} />
 
@@ -80,12 +108,45 @@ export function TodayScreen() {
             <ThemedText type="default">{rateButtonLabel}</ThemedText>
           </ThemedView>
         </Pressable>
+      </View>
+    ),
+    [
+      t,
+      formattedDate,
+      rows,
+      handleDayPress,
+      hours,
+      progress,
+      rateButtonLabel,
+    ],
+  );
 
-        <HourDayGrid hours={hours} />
-
-        <View style={styles.listContainer}>
-          <HourList hours={hours} onRateHour={handleRateHour} />
-        </View>
+  return (
+    <ThemedView style={styles.container}>
+      <SafeAreaView style={styles.safeArea} edges={["top"]}>
+        <FlatList
+          ref={listRef}
+          data={hours}
+          keyExtractor={(item) => String(item.hour)}
+          ListHeaderComponent={listHeader}
+          contentContainerStyle={styles.listContent}
+          fadeScrollbars
+          onScrollToIndexFailed={handleScrollToIndexFailed}
+          showsVerticalScrollIndicator
+          {...(Platform.OS === "ios"
+            ? { indicatorStyle: scrollIndicatorStyle }
+            : {})}
+          renderItem={({ item }) => (
+            <View style={ScreenContentColumn}>
+              <HourListRow
+                hour={item}
+                onRate={(worth) => {
+                  void handleRateHour(item.hour, worth);
+                }}
+              />
+            </View>
+          )}
+        />
       </SafeAreaView>
 
       <HourlySwipeModal
@@ -105,16 +166,19 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
-    gap: Spacing.three,
+  },
+  listContent: {
     paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    gap: Spacing.three,
+  },
+  listHeader: {
+    gap: Spacing.three,
+    paddingTop: Spacing.three,
+    paddingBottom: Spacing.two,
   },
   header: {
     alignItems: "center",
     gap: Spacing.two,
-    paddingTop: Spacing.three,
   },
   title: {
     textAlign: "center",
@@ -132,9 +196,5 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.four,
     alignItems: "center",
-  },
-  listContainer: {
-    flex: 1,
-    width: "100%",
   },
 });

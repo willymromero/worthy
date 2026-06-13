@@ -1,0 +1,45 @@
+---
+description: Run tests after code changes to catch regressions before finishing work
+alwaysApply: true
+---
+
+# Verify tests on every change
+
+After modifying code, **run the relevant test suite** and fix any failures before marking the task done.
+
+## When to run
+
+- After implementing or refactoring a feature
+- After fixing a bug (add or update a test when behavior changed)
+- Before updating plan status to `done` or closing a milestone
+
+## How to run
+
+```bash
+# Full suite (default before finishing)
+npm test
+
+# Focused — files you touched or their colocated tests
+npx jest path/to/changed-file.test.ts
+
+# Integration tests when DB or API layers changed
+npm run test:integration
+```
+
+Prefer targeted runs while iterating; run the full suite (or all tests in the affected feature folder) before handing off.
+
+## If tests fail
+
+1. Fix the regression — do not skip or delete tests to make CI green unless the test is genuinely wrong.
+2. If behavior intentionally changed, update the test to match the new contract.
+3. Re-run until green.
+
+## New or changed behavior
+
+- Add tests for non-trivial logic, mappers, hooks, and API functions.
+- Colocate tests with source: `foo.ts` → `__tests__/foo.test.ts` or `foo.test.ts` beside the module.
+- Skip tests that only assert obvious wiring with no real behavior.
+
+## Done means
+
+Work is not complete while tests are failing. A green run is required alongside lint and any manual smoke checks called for in the plan.

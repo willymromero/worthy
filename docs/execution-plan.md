@@ -88,7 +88,7 @@ Update the **Plan registry** (§3) when status changes.
 | **P03** | [App Shell](#p03--app-shell) | 2 | — | `done` | P02 |
 | **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `done` | P03 |
 | **P04a** | [Swipe Direction Fade](#p04a--swipe-direction-fade) | 3 | F1 | `done` | P04 |
-| **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `backlog` | P04 |
+| **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `done` | P04 |
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `backlog` | P04 |
 | **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
@@ -98,9 +98,9 @@ Update the **Plan registry** (§3) when status changes.
 
 ### Current focus
 
-**Active:** P05a — Today — Heatmap (`backlog`) / P05b — Schedule — Planner (`backlog`)
+**Active:** P05b — Schedule — Planner (`backlog`)
 
-**Next up:** P05a or P05b (parallel after P04; P04a swipe fade complete)
+**Next up:** P05b (P05a heatmap complete)
 
 ---
 
@@ -330,8 +330,8 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-4.1–AC-4.7
-- [ ] E2E-4.1 (grid updates after swipe)
+- [x] AC-4.1–AC-4.7
+- [x] E2E-4.1 (grid updates after swipe)
 
 **Parallel:** May run alongside P05b after P04.
 
