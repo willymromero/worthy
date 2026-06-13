@@ -31,6 +31,10 @@ export function isValidIanaTimezone(tz: string): boolean {
   return IANAZone.isValidZone(tz);
 }
 
+export function formatLocaleDate(isoDate: string, locale: string): string {
+  return DateTime.fromISO(isoDate).setLocale(locale).toLocaleString(DateTime.DATE_FULL);
+}
+
 export function formatHourRange(hour: number, locale?: string): string {
   const start = String(hour).padStart(2, "0");
   const end = String(hour).padStart(2, "0");

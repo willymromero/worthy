@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import migrations from "../../../drizzle/migrations";
 
 import { db } from "./client";
-import { ensureProfile } from "./ensure-profile";
-import { syncProfileTimezone } from "./sync-profile-timezone";
+import { initializeAppProfile } from "./initialize-app-profile";
 import type { UserProfile } from "./types";
 
 export type AppDbReadyState =
@@ -26,8 +25,7 @@ export function useAppDbReady(): AppDbReadyState {
 
     let cancelled = false;
 
-    ensureProfile(db)
-      .then(() => syncProfileTimezone(db))
+    initializeAppProfile(db)
       .then((syncedProfile) => {
         if (!cancelled) {
           setProfile(syncedProfile);

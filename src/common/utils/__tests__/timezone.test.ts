@@ -1,5 +1,6 @@
 import {
   formatHourRange,
+  formatLocaleDate,
   getLocalDateInZone,
   getLocalHourInZone,
   isValidIanaTimezone,
@@ -43,6 +44,24 @@ describe("timezone utilities", () => {
   describe("U-1.8", () => {
     it("toUtcIso always ends with Z", () => {
       expect(toUtcIso(new Date("2026-06-12T12:00:00.000Z"))).toMatch(/Z$/);
+    });
+  });
+
+  describe("formatLocaleDate", () => {
+    it("formats date in English locale", () => {
+      const formatted = formatLocaleDate("2026-06-12", "en");
+
+      expect(formatted).toContain("2026");
+      expect(formatted.toLowerCase()).toContain("june");
+      expect(formatted).toContain("12");
+    });
+
+    it("formats date in Spanish locale", () => {
+      const formatted = formatLocaleDate("2026-06-12", "es");
+
+      expect(formatted).toContain("2026");
+      expect(formatted.toLowerCase()).toContain("junio");
+      expect(formatted).toContain("12");
     });
   });
 });

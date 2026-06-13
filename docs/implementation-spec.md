@@ -342,6 +342,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 | REQ-3.12 | Rating stores `timezone` snapshot at swipe time |
 | REQ-3.13 | `HourDayGrid` — one cell per visible hour: gray (unrated), green (worth), red (not worth); §6.2b |
 | REQ-3.14 | Re-swipe same row updates rating (not deferred to Slice 7) |
+| REQ-3.15 | During horizontal pan on `HourSwipeCard`, background tint fades toward `ratingWorth` (right) or `ratingNotWorth` (left) proportional to `\|translateX\| / SWIPE_THRESHOLD` |
 
 ### 7.2 Acceptance Criteria
 
@@ -356,6 +357,9 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 - [ ] **AC-3.9** `createdAt`/`updatedAt` in DB are UTC `…Z`.
 - [ ] **AC-3.10** Hour grid: unrated → gray cell; worth → green; not worth → red; syncs with list on swipe.
 - [ ] **AC-3.11** Hour grid shows 0..currentHour today; 24 cells for past day; future hours not shown.
+- [x] **AC-3.12** Dragging right on unrated row shows progressively greener background before release; dragging left shows progressively redder background.
+- [x] **AC-3.12** Tint resets to neutral on incomplete swipe (snap-back).
+- [x] **AC-3.12** After committed rating, static worth/not-worth tint shows at rest; re-swipe shows directional fade again.
 
 ### 7.3 Unit Tests
 
@@ -365,6 +369,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 | U-3.2 | `useHourlySwipeQueue` returns only unrated visible hours, sorted |
 | U-3.3 | Progress: 3 rated of 11 visible → `3/11` |
 | U-3.4 | `getHourCellColor`: null → gray; worth → green; not worth → red |
+| U-3.5 | `getSwipeTintProgress` / `getSwipeTintColor`: progress scales with distance; right → worth tint, left → not-worth tint |
 
 ### 7.4 Integration Tests
 
@@ -385,6 +390,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 ### 7.6 Manual Test Checklist
 
 - [ ] Swipe gesture feels responsive (Reanimated)
+- [ ] Swipe halfway right → visible green fade; release below threshold → fades back to neutral
 - [ ] VoiceOver: buttons announce "Worth" / "Not worth"
 - [ ] Web: mouse/button fallback works without swipe
 
@@ -633,6 +639,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 | U-3 | Hourly modal: explicit **Done** after queue empty |
 | U-4 | First launch: onboarding + unrated rows emphasized |
 | U-5 | Modal advance &lt; 100ms for 24-hour queue |
+| U-6 | Swipe tint uses theme `ratingWorth` / `ratingNotWorth`; no hardcoded colors |
 
 ### 12.5 i18n edge cases — ✅ Accepted
 

@@ -12,7 +12,18 @@
     "hoursLeft_other": "{{count}} hours left",
     "worth": "Worth it",
     "notWorth": "Not worth",
-    "now": "now"
+    "now": "now",
+    "hourGrid": {
+      "unrated": "Unrated hour",
+      "worth": "Worth hour",
+      "notWorth": "Not worth hour"
+    },
+    "modal": {
+      "close": "Close",
+      "progress": "{{current}} of {{total}}",
+      "allRated": "All hours rated",
+      "done": "Done"
+    }
   },
   "schedule": {
     "title": "Weekly Schedule",

@@ -14,6 +14,9 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    ratingUnrated: '#C4C7CE',
+    ratingWorth: '#43A047',
+    ratingNotWorth: '#E53935',
   },
   dark: {
     text: '#ffffff',
@@ -21,6 +24,9 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    ratingUnrated: '#4A4D52',
+    ratingWorth: '#66BB6A',
+    ratingNotWorth: '#EF5350',
   },
 } as const;
 

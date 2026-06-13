@@ -85,8 +85,9 @@ Update the **Plan registry** (§3) when status changes.
 | ---- | ---- | ------ | -------- | ------ | ---------- |
 | **P01** | [Foundation — Database](#p01--foundation--database) | 0 | NFR | `done` | — |
 | **P02** | [Foundation — Platform](#p02--foundation--platform) | 1, 1b | F10 (infra) | `done` | P01 |
-| **P03** | [App Shell](#p03--app-shell) | 2 | — | `backlog` | P02 |
-| **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `backlog` | P03 |
+| **P03** | [App Shell](#p03--app-shell) | 2 | — | `done` | P02 |
+| **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `done` | P03 |
+| **P04a** | [Swipe Direction Fade](#p04a--swipe-direction-fade) | 3 | F1 | `done` | P04 |
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `backlog` | P04 |
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `backlog` | P04 |
 | **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
@@ -97,9 +98,9 @@ Update the **Plan registry** (§3) when status changes.
 
 ### Current focus
 
-**Active:** P03 — App Shell (`backlog`)
+**Active:** P05a — Today — Heatmap (`backlog`) / P05b — Schedule — Planner (`backlog`)
 
-**Next up:** P03 — App Shell (two-tab navigation scaffold)
+**Next up:** P05a or P05b (parallel after P04; P04a swipe fade complete)
 
 ---
 
@@ -234,7 +235,7 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-2.1–AC-2.5, E2E-1 cold start → both tabs
+- [x] AC-2.1–AC-2.5, E2E-1 cold start → both tabs
 
 **Spec reference:** implementation-spec §6
 
@@ -270,11 +271,41 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-3.1–AC-3.11
-- [ ] E2E-2, E2E-3 pass (manual checklist OK for v1)
-- [ ] **First user-demo milestone** — app is usable daily without schedule or heatmap
+- [x] AC-3.1–AC-3.11
+- [x] E2E-2, E2E-3 pass (manual checklist OK for v1)
+- [x] **First user-demo milestone** — app is usable daily without schedule or heatmap
 
 **Spec reference:** implementation-spec §7 · product-plan §6.1–6.3b
+
+---
+
+### P04a — Swipe Direction Fade
+
+| | |
+| --- | --- |
+| **Slices** | [Slice 3](./implementation-spec.md#7-slice-3--hour-ratings-today-tab-core) (REQ-3.15) |
+| **Features** | F1 (visual feedback) |
+| **Goal** | Progressive green/red background tint during horizontal pan on `HourSwipeCard` |
+| **User value** | Clearer swipe affordance before release |
+
+**Includes**
+
+- `get-swipe-tint-color.ts` pure helper + U-3.5 unit tests
+- Animated tint in `HourSwipeCard` (list + modal)
+- Doc sync: product-plan §6.1, implementation-spec REQ-3.15 / AC-3.12
+
+**Entry criteria**
+
+- P04 `done`
+
+**Exit criteria**
+
+- [x] AC-3.12
+- [x] U-3.5 pass
+- [x] Manual: list + modal cards show directional fade
+- [x] `pnpm test` + `pnpm lint` green
+
+**Spec reference:** implementation-spec §7 · product-plan §6.1
 
 ---
 
@@ -440,7 +471,10 @@ Skip: refactors, internal-only chores, commit-level noise.
 | ---- | ------ |
 | 2026-06-12 | v1.0 — Initial execution plan; 8 plans (P01–P07 with P05 split); P01 marked `building` |
 | 2026-06-12 | Documented DB convention: migrations in `_layout.tsx`, thin `client.ts` for `db` export |
-| 2026-06-12 | P01 marked `done` — typed DB client, profile seed, Jest harness, unit + integration tests |
+| 2026-06-12 | P02 marked `done` — timezone utilities, i18n foundation, profile timezone sync |
+| 2026-06-12 | P03 marked `done` — two-tab app shell, themed placeholders, locale-formatted date |
+| 2026-06-12 | P04 marked `done` — hour list swipe loop, daily hour grid, progress counter, hourly swipe modal |
+| 2026-06-12 | P04a marked `done` — progressive swipe direction tint on hour cards |
 
 ---
 

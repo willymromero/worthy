@@ -20,9 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `babel-plugin-inline-import` for bundling `.sql` migration files
 - **P01 — Database**: Drizzle typed client (`src/common/db/client.ts`), profile seed on first launch (`ensureProfile`), hour validation (Zod), Jest test harness with unit and integration tests
 - **P02 — Platform**: Luxon timezone/date utilities, profile timezone sync on launch, i18next with en/es locales, `I18nProvider` in app init gate
+- **P03 — App Shell**: two-tab navigation (Today / Schedule), themed placeholder screens, locale-formatted date on Today tab
+- **P04 — Today core loop**: hour list (00:00 → now), swipe left/right ratings with persistence, daily hour grid, progress counter, hourly swipe modal
 
 ### Changed
 
-- `src/app/_layout.tsx` — migration → profile seed → timezone sync → i18n → tabs gate via `useAppDbReady`
+- **Swipe feedback**: hour cards fade green/red while dragging to preview worth/not-worth direction (P04a)
+- `src/app/_layout.tsx` — migration → profile seed → timezone sync → i18n → tabs gate via `useAppDbReady`; `GestureHandlerRootView` for swipe gestures
+- `src/app/explore.tsx` → `src/app/schedule.tsx`; tab labels via i18n (`tabs.today`, `tabs.schedule`)
 
 - `docs/implementation-spec.md` — linked execution plan; clarified DB setup (migrations in `_layout.tsx`, thin `client.ts` for `db` export only)

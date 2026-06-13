@@ -12,7 +12,18 @@
     "hoursLeft_other": "{{count}} horas restantes",
     "worth": "Valió la pena",
     "notWorth": "No valió la pena",
-    "now": "ahora"
+    "now": "ahora",
+    "hourGrid": {
+      "unrated": "Hora sin calificar",
+      "worth": "Hora que valió la pena",
+      "notWorth": "Hora que no valió la pena"
+    },
+    "modal": {
+      "close": "Cerrar",
+      "progress": "{{current}} de {{total}}",
+      "allRated": "Todas las horas calificadas",
+      "done": "Listo"
+    }
   },
   "schedule": {
     "title": "Horario semanal",
