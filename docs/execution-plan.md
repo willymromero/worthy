@@ -92,6 +92,7 @@ Update the **Plan registry** (§3) when status changes.
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `done` | P04 |
 | **P05c** | [Contribution Grid UX](#p05c--contribution-grid-ux) | 4 | F2 | `done` | P05a |
 | **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
+| **P08** | [System Dark Mode](#p08--system-dark-mode) | 2 | NFR | `done` | P03 |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
 
 † F5 fully realized once schedule blocks exist (P05b); swipe-vs-schedule behavior starts in P04 with empty schedule stub.  
@@ -101,7 +102,7 @@ Update the **Plan registry** (§3) when status changes.
 
 **Active:** P06 — Data — Backup (`backlog`)
 
-**Next up:** P06 (P05c contribution grid UX complete)
+**Next up:** P06 (P08 system dark mode complete)
 
 ---
 
@@ -436,6 +437,38 @@ flowchart TD
 
 ---
 
+### P08 — System Dark Mode
+
+| | |
+| --- | --- |
+| **Slices** | [Slice 2](./implementation-spec.md#6-slice-2--app-shell--navigation) (appearance NFR) |
+| **Features** | NFR |
+| **Goal** | Device light/dark preference applied across all primary surfaces — no in-app toggle |
+| **User value** | Comfortable reading in dark environments; matches OS appearance |
+
+**Includes**
+
+- `resolveColorScheme` helper; unified `@/hooks/use-color-scheme` usage
+- `StatusBar` + `expo-system-ui` background sync; customized navigation theme
+- `linkPrimary` / `destructive` tokens; `ThemedTextInput` component
+- Themed fixes: block editor, week grid, native tab bar icons/labels
+
+**Entry criteria**
+
+- P03 `done` (themed shell exists)
+
+**Exit criteria**
+
+- [x] No settings UI or persisted theme preference
+- [x] Inputs, modals, tab bar, and system chrome follow device scheme
+- [x] Unit tests for `resolveColorScheme` and palette key parity
+
+**Parallel:** May run alongside P06 after P03.
+
+**Spec reference:** implementation-spec §6 AC-2.4 · product-plan §9
+
+---
+
 ### P07 — Polish — P1
 
 | | |
@@ -512,6 +545,7 @@ Skip: refactors, internal-only chores, commit-level noise.
 | 2026-06-12 | P04a marked `done` — progressive swipe direction tint on hour cards |
 | 2026-06-12 | P05b marked `done` — weekly schedule blocks, color picker, Today hour chips (F4, F5) |
 | 2026-06-13 | P05c marked `done` — adaptive contribution grid, full-width cells, week-strip mode |
+| 2026-06-13 | P08 marked `done` — system dark mode (device preference only) |
 
 ---
 

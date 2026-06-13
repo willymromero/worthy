@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedText } from "@/components/themed-text";
 import type { ScheduleBlock } from "@/common/db/types";
 import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 import { getBlocksForHour } from "../mappers/get-blocks-for-hour";
 
@@ -29,6 +30,7 @@ function hexWithOpacity(hex: string, opacity: number): string {
 
 export function WeekGrid({ blocks, weekStartsOn, onCellPress }: WeekGridProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const weekdays = getOrderedWeekdays(weekStartsOn);
 
   return (
@@ -65,6 +67,10 @@ export function WeekGrid({ blocks, weekStartsOn, onCellPress }: WeekGridProps) {
                   onPress={() => onCellPress(weekday, hour, cellBlocks)}
                   style={[
                     styles.cell,
+                    {
+                      backgroundColor: theme.backgroundElement,
+                      borderColor: theme.backgroundSelected,
+                    },
                     primaryBlock && {
                       backgroundColor: hexWithOpacity(primaryBlock.color, 0.35),
                       borderColor: primaryBlock.color,

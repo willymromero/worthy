@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
-import { useEffect } from "react";
-import { useColorScheme } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
+import { useEffect, useMemo } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
 
@@ -12,6 +13,9 @@ import { AppProfileProvider } from "@/common/app/AppProfileContext";
 import { useAppDbReady } from "@/common/db/use-app-db-ready";
 import { I18nProvider } from "@/common/i18n/I18nProvider";
 import { setAppLocale } from "@/common/i18n";
+import { resolveColorScheme } from "@/constants/resolve-color-scheme";
+import { Colors } from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 function LoadingScreen({ message }: { message: string }) {
   return (
@@ -23,8 +27,38 @@ function LoadingScreen({ message }: { message: string }) {
 
 function AppContent() {
   const colorScheme = useColorScheme();
+  const resolvedScheme = resolveColorScheme(colorScheme);
+  const theme = Colors[resolvedScheme];
   const dbState = useAppDbReady();
   const { t } = useTranslation();
+
+  const navigationTheme = useMemo(
+    () =>
+      resolvedScheme === "dark"
+        ? {
+            ...DarkTheme,
+            colors: {
+              ...DarkTheme.colors,
+              background: theme.background,
+              card: theme.background,
+              text: theme.text,
+              border: theme.backgroundSelected,
+              primary: theme.text,
+            },
+          }
+        : {
+            ...DefaultTheme,
+            colors: {
+              ...DefaultTheme.colors,
+              background: theme.background,
+              card: theme.background,
+              text: theme.text,
+              border: theme.backgroundSelected,
+              primary: theme.text,
+            },
+          },
+    [resolvedScheme, theme],
+  );
 
   useEffect(() => {
     if (dbState.status === "ready") {
@@ -32,25 +66,43 @@ function AppContent() {
     }
   }, [dbState]);
 
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(theme.background);
+  }, [theme.background]);
+
   if (dbState.status === "migrationError") {
     return (
-      <LoadingScreen
-        message={t("errors.database", { message: dbState.error.message })}
-      />
+      <>
+        <StatusBar style="auto" />
+        <LoadingScreen
+          message={t("errors.database", { message: dbState.error.message })}
+        />
+      </>
     );
   }
 
   if (dbState.status === "migrating") {
-    return <LoadingScreen message={t("errors.migrating")} />;
+    return (
+      <>
+        <StatusBar style="auto" />
+        <LoadingScreen message={t("errors.migrating")} />
+      </>
+    );
   }
 
   if (dbState.status === "seeding") {
-    return <LoadingScreen message={t("errors.seeding")} />;
+    return (
+      <>
+        <StatusBar style="auto" />
+        <LoadingScreen message={t("errors.seeding")} />
+      </>
+    );
   }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+      <StatusBar style="auto" />
+      <ThemeProvider value={navigationTheme}>
         <AppProfileProvider profile={dbState.profile}>
           <AnimatedSplashOverlay />
           <AppTabs />

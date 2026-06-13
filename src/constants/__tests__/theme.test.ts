@@ -1,3 +1,4 @@
+import { Colors } from "../colors";
 import { MaxContentWidth, Spacing } from "../metrics";
 import {
   getScrollIndicatorStyle,
@@ -5,6 +6,10 @@ import {
 } from "../scroll-layout";
 
 describe("theme constants", () => {
+  it("defines matching keys for light and dark palettes", () => {
+    expect(Object.keys(Colors.light).sort()).toEqual(Object.keys(Colors.dark).sort());
+  });
+
   describe("U-2.2", () => {
     it("defines a full-bleed scroll content column with horizontal inset", () => {
       expect(ScreenContentColumn).toEqual({

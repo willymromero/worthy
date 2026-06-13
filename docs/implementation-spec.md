@@ -295,7 +295,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 - [ ] **AC-2.1** Two tabs visible; switching preserves state.
 - [ ] **AC-2.2** Today tab shows `t('today.title')` and locale-formatted date.
 - [ ] **AC-2.3** Schedule tab shows `t('schedule.title')`.
-- [ ] **AC-2.4** Light and dark mode: `ThemedText` / `ThemedView` used (no hardcoded colors).
+- [ ] **AC-2.4** Light and dark mode follow device preference: `ThemedText` / `ThemedView` / `ThemedTextInput` used on all primary surfaces (inputs, modals, tab bar, system chrome); no hardcoded UI colors.
 - [ ] **AC-2.5** Web + iOS + Android compile without route errors.
 
 ### 6.3 Unit Tests

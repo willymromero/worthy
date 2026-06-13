@@ -1137,6 +1137,8 @@ Follow `.cursor/rules/themed-components.mdc`:
 - Use `ThemedText`, `ThemedView`, `useTheme()` — no hardcoded colors.
 - Use `Spacing`, `MaxContentWidth`, `BottomTabInset` from `@/constants/theme`.
 
+**Appearance (v1):** The app follows the **device light/dark setting** (`userInterfaceStyle: automatic` in `app.json`). There is no in-app theme toggle or `user_profile` theme field.
+
 ### 9.1 Today Tab Layout (wireframe)
 
 **Expanded (scroll at top)**

@@ -1,21 +1,27 @@
 import { NativeTabs } from "expo-router/unstable-native-tabs";
-import { useColorScheme } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { TAB_ROUTES } from "@/constants/tab-routes";
-import { Colors } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === "unspecified" ? "light" : scheme];
+  const theme = useTheme();
   const { t } = useTranslation();
 
   return (
     <NativeTabs
       disableTransparentOnScrollEdge
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={theme.background}
+      indicatorColor={theme.backgroundElement}
+      labelStyle={{
+        color: theme.textSecondary,
+        selected: { color: theme.text },
+      }}
+      iconColor={{
+        default: theme.textSecondary,
+        selected: theme.text,
+      }}
+    >
       <NativeTabs.Trigger name={TAB_ROUTES.today}>
         <NativeTabs.Trigger.Label>{t("tabs.today")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

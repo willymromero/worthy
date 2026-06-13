@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **P05a — Today heatmap**: 12-week contribution grid (gray → green by worth hours; no red)
 - **P05b — Schedule planner**: `schedule_block` CRUD, weekly grid + color picker on Schedule tab, block chips on Today hour rows (F4, F5)
 - Unit tests for `ScreenContentColumn`, `getScrollIndicatorStyle`, and `findFirstUnratedHourIndex` (Today scroll layout)
+- **P08 — System dark mode**: device-driven light/dark across all primary surfaces; `ThemedTextInput`, `resolveColorScheme`, status bar and navigation theme sync
 
 ### Changed
 

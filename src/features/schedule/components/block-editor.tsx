@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
-import { Modal, Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { ThemedText } from "@/components/themed-text";
+import { ThemedTextInput } from "@/components/themed-text-input";
 import { ThemedView } from "@/components/themed-view";
 import type { ScheduleBlock } from "@/common/db/types";
 import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 import {
   BLOCK_PRESET_KEYS,
@@ -56,6 +58,7 @@ function BlockEditorForm({
   onDelete,
 }: BlockEditorFormProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const [draft, setDraft] = useState<BlockEditorDraft>(initialDraft);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -107,10 +110,9 @@ function BlockEditorForm({
 
         <View style={styles.field}>
           <ThemedText type="default">{t("schedule.editor.label")}</ThemedText>
-          <TextInput
+          <ThemedTextInput
             accessibilityLabel={t("schedule.editor.label")}
             onChangeText={(label) => setDraft((current) => ({ ...current, label }))}
-            style={styles.input}
             value={draft.label}
           />
         </View>
@@ -190,7 +192,7 @@ function BlockEditorForm({
               key={preset}
               accessibilityRole="button"
               onPress={() => applyPreset(preset)}
-              style={styles.presetButton}
+              style={[styles.presetButton, { borderColor: theme.backgroundSelected }]}
             >
               <ThemedText type="small">{t(`schedule.presets.${preset}`)}</ThemedText>
             </Pressable>
@@ -198,7 +200,7 @@ function BlockEditorForm({
         </View>
 
         {error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" style={{ color: theme.destructive }}>
             {error}
           </ThemedText>
         ) : null}
@@ -211,7 +213,7 @@ function BlockEditorForm({
               onPress={() => {
                 void handleDelete();
               }}
-              style={styles.deleteButton}
+              style={[styles.deleteButton, { borderColor: theme.backgroundSelected }]}
             >
               <ThemedText type="default">{t("schedule.editor.delete")}</ThemedText>
             </Pressable>
@@ -222,7 +224,7 @@ function BlockEditorForm({
             onPress={() => {
               void handleSave();
             }}
-            style={styles.saveButton}
+            style={[styles.saveButton, { borderColor: theme.backgroundSelected }]}
           >
             <ThemedText type="default">{t("schedule.editor.save")}</ThemedText>
           </Pressable>
@@ -297,13 +299,6 @@ const styles = StyleSheet.create({
   field: {
     gap: Spacing.one,
   },
-  input: {
-    borderWidth: 1,
-    borderRadius: Spacing.one,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.two,
-    fontSize: 16,
-  },
   hourRow: {
     flexDirection: "row",
     gap: Spacing.three,
@@ -345,8 +340,5 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: Spacing.one,
     borderWidth: 1,
-  },
-  error: {
-    color: "#E53935",
   },
 });
