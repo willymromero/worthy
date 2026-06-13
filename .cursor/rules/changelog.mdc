@@ -1,0 +1,50 @@
+---
+description: Update changelog.md when a plan or feature is done; Keep a Changelog format and milestone checklist
+alwaysApply: true
+---
+
+# Changelog on feature / plan completion
+
+When an execution **plan** (P01–P07) or product **feature** (F1–F10) is considered **done**, update [changelog.md](../../changelog.md) before closing the task.
+
+Use the **changelog-milestone** skill (`.cursor/skills/changelog-milestone/SKILL.md`) for full workflow and examples.
+
+## Done means
+
+- All acceptance criteria for the plan's slices pass
+- Plan status in `docs/execution-plan.md` is `done` (or about to be set)
+- Tests and manual smoke for that plan are complete
+
+## Required entry content
+
+Each milestone bullet must include:
+
+1. **Plan or feature ID** — e.g. `P04 — Today core loop` or `F3 — Hour list`
+2. **What shipped** — user-visible outcome in plain language (not file paths or commit subjects)
+3. **Correct Keep a Changelog section** — `Added`, `Changed`, `Fixed`, `Removed`, `Deprecated`, or `Security`
+
+## Where to write
+
+- In-progress / pre-release work → `## [Unreleased]` in `changelog.md`
+- Tagged release → move items to `## [x.y.z] - YYYY-MM-DD` (ISO date)
+
+## Always log
+
+- New user-facing features
+- Bug fixes users would notice
+- DB schema or migration changes
+- Backup format or import behavior changes
+- Breaking changes or deprecations (prefix with `BREAKING` when applicable)
+
+## Never log
+
+- Refactors, internal renames, lint fixes
+- Raw git commit messages or PR title dumps
+
+## Example
+
+```markdown
+### Added
+
+- **P04 — Today core loop (F1, F3, F3b)**: swipe hour ratings, hour list through current time, hourly swipe modal, daily hour grid
+```
