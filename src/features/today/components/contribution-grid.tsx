@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedText } from "@/components/themed-text";
 import { useAppProfile } from "@/common/app/AppProfileContext";
 import { formatLocaleDate } from "@/common/utils/timezone";
-import { Spacing } from "@/constants/theme";
+import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 import { computeContributionCellSize } from "../mappers/compute-contribution-cell-size";
@@ -73,7 +73,7 @@ function ContributionCell({
         {
           width: cellSize,
           height: cellSize,
-          borderRadius: Spacing.half,
+          borderRadius: Radius.sm,
           backgroundColor,
         },
         cell.isToday && {

@@ -1,4 +1,6 @@
 import {
+  formatHourDisplay,
+  formatHourNumber,
   formatHourRange,
   formatLocaleDate,
   getLocalDateInZone,
@@ -31,6 +33,20 @@ describe("timezone utilities", () => {
   describe("AC-1.5", () => {
     it("formats hour range with en-dash", () => {
       expect(formatHourRange(14)).toBe("14:00 – 14:59");
+    });
+
+    it("formats hour display with separate start and end", () => {
+      expect(formatHourDisplay(14)).toEqual({
+        start: "14:00",
+        end: "14:59",
+        range: "14:00 – 14:59",
+      });
+    });
+
+    it("formats zero-padded 24h hour number without minutes", () => {
+      expect(formatHourNumber(9)).toBe("09");
+      expect(formatHourNumber(14)).toBe("14");
+      expect(formatHourNumber(0)).toBe("00");
     });
   });
 

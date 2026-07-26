@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { FlatList, Platform, Pressable, StyleSheet, View } from "react-native";
+import { FlatList, Platform, StyleSheet, View } from "react-native";
 import { useFocusEffect } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
 import { ThemedText } from "@/components/themed-text";
@@ -21,6 +21,7 @@ import { DayProgress } from "./day-progress";
 import { ContributionGrid } from "./contribution-grid";
 import { HourListRow } from "./hour-list-row";
 import { HourlySwipeModal } from "./hourly-swipe-modal";
+import { RateHoursBadge } from "./rate-hours-badge";
 import { useContributionGrid } from "../hooks/use-contribution-grid";
 import { useScrollToFirstUnratedHour } from "../hooks/use-scroll-to-first-unrated-hour";
 import { useSwipeRating } from "../hooks/use-swipe-rating";
@@ -31,6 +32,7 @@ export function TodayScreen() {
   const { t, i18n } = useTranslation();
   const colorScheme = useColorScheme();
   const profile = useAppProfile();
+  const insets = useSafeAreaInsets();
   const [modalVisible, setModalVisible] = useState(false);
   const listRef = useRef<FlatList<HourViewModel>>(null);
   const scrollIndicatorStyle = getScrollIndicatorStyle(colorScheme);
@@ -81,10 +83,6 @@ export function TodayScreen() {
 
   const today = getTodayLocal(profile.timezone);
   const formattedDate = formatLocaleDate(today, i18n.language);
-  const rateButtonLabel =
-    unratedCount > 0
-      ? t("today.rateHoursLeft", { count: unratedCount })
-      : t("today.rateHours");
 
   const listHeader = useMemo(
     () => (
@@ -107,16 +105,10 @@ export function TodayScreen() {
 
         <DayProgress progress={progress} />
 
-        <Pressable
-          accessibilityLabel={rateButtonLabel}
-          accessibilityRole="button"
+        <RateHoursBadge
+          unratedCount={unratedCount}
           onPress={() => setModalVisible(true)}
-          style={styles.rateButton}
-        >
-          <ThemedView type="backgroundElement" style={styles.rateButtonInner}>
-            <ThemedText type="default">{rateButtonLabel}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        />
       </View>
     ),
     [
@@ -127,9 +119,11 @@ export function TodayScreen() {
       weekCount,
       handleDayPress,
       progress,
-      rateButtonLabel,
+      unratedCount,
     ],
   );
+
+  const listBottomPadding = insets.bottom + BottomTabInset + Spacing.five;
 
   return (
     <ThemedView style={styles.container}>
@@ -139,7 +133,7 @@ export function TodayScreen() {
           data={hours}
           keyExtractor={(item) => String(item.hour)}
           ListHeaderComponent={listHeader}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: listBottomPadding }]}
           fadeScrollbars
           onScrollToIndexFailed={handleScrollToIndexFailed}
           showsVerticalScrollIndicator
@@ -178,8 +172,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContent: {
-    paddingBottom: BottomTabInset + Spacing.three,
-    gap: Spacing.three,
+    gap: Spacing.two,
   },
   listHeader: {
     gap: Spacing.three,
@@ -197,14 +190,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 20,
     lineHeight: 28,
-  },
-  rateButton: {
-    width: "100%",
-  },
-  rateButtonInner: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
   },
 });

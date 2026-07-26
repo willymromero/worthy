@@ -1,18 +1,28 @@
 {
   "tabs": {
     "today": "Hoy",
-    "schedule": "Horario"
+    "schedule": "Horario",
+    "options": "Opciones"
   },
   "today": {
     "title": "Hoy",
     "progress": "{{rated}} / {{total}} horas calificadas",
     "rateHours": "Calificar horas",
     "rateHoursLeft": "Calificar horas · {{count}} restantes",
+    "rateStatus": {
+      "allDone": "Todo listo",
+      "pending_one": "{{count}} pendiente",
+      "pending_other": "{{count}} pendientes",
+      "accessibilityAllDone": "Todas las horas calificadas. Abrir calificar horas.",
+      "accessibilityPending_one": "Calificar horas, {{count}} hora pendiente",
+      "accessibilityPending_other": "Calificar horas, {{count}} horas pendientes"
+    },
     "hoursLeft_one": "{{count}} hora restante",
     "hoursLeft_other": "{{count}} horas restantes",
     "worth": "Valió la pena",
     "notWorth": "No valió la pena",
     "now": "ahora",
+    "dayscapeA11y": "Escena del día a las {{hour}}",
     "hourGrid": {
       "unrated": "Hora sin calificar",
       "worth": "Hora que valió la pena",
@@ -69,6 +79,28 @@
       "cancel": "Cancelar",
       "invalidColor": "El color debe ser hex #RRGGBB"
     }
+  },
+  "options": {
+    "title": "Opciones",
+    "subtitle": "Herramientas de depuración para desarrollo y pruebas de usabilidad",
+    "debugSection": "Base de datos",
+    "resetDescription": "Elimina todas las calificaciones, bloques del horario y datos del perfil, luego crea un perfil nuevo.",
+    "resetButton": "Borrar todos los datos",
+    "resetting": "Borrando…",
+    "cancel": "Cancelar",
+    "resetConfirmTitle": "¿Borrar todos los datos?",
+    "resetConfirmMessage": "Esto elimina cada calificación, bloque del horario y fila de perfil. Volverás a Hoy con un perfil nuevo.",
+    "resetConfirm": "Borrar datos",
+    "resetSuccessTitle": "Datos borrados",
+    "resetSuccessMessage": "Se eliminaron todas las calificaciones, bloques del horario y datos del perfil. Hay un perfil nuevo listo.",
+    "resetErrorTitle": "No se pudieron borrar los datos",
+    "resetError": "Algo salió mal al restablecer la base de datos.",
+    "dayscapeDemoSection": "Vista previa del paisaje",
+    "dayscapeDemoDescription": "Vista temporal de las 24 tarjetas horarias del 00 al 23.",
+    "dayscapeDemoOpen": "Ver paisaje 24h",
+    "dayscapeDemoClose": "Cerrar",
+    "dayscapeDemoTitle": "Paisaje de 24 horas",
+    "dayscapeDemoSubtitle": "00 → 23 · amanecer, día, atardecer y noche"
   },
   "onboarding": {
     "honest1": "Cada hora cuenta. Desliza a la derecha si valió la pena.",

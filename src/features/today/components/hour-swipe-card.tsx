@@ -1,5 +1,5 @@
-import { useCallback } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useCallback, useEffect } from "react";
+import { StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   runOnJS,
@@ -10,19 +10,32 @@ import Animated, {
 import { useTranslation } from "react-i18next";
 
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { formatHourRange } from "@/common/utils/timezone";
-import { Spacing } from "@/constants/theme";
+import { formatHourNumber, formatHourRange } from "@/common/utils/timezone";
+import { BlockChipRow } from "@/features/schedule/components/block-chip";
+import { Fonts, Spacing, Radius, Shadows } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
+import { HourDayscape } from "./hour-dayscape";
 import {
-  getCommittedTintColor,
-  getSwipeTintColor,
+  getSwipeTintProgress,
+  lerpHexColors,
 } from "../mappers/get-swipe-tint-color";
 import type { HourBlockChip, HourRatingState } from "../types/hour-rating";
-import { BlockChipRow } from "@/features/schedule/components/block-chip";
 
 const SWIPE_THRESHOLD = 80;
+const RATING_OVERLAY_ALPHA = 0.42;
+
+function ratingToCode(state: HourRatingState): number {
+  if (state === "worth") {
+    return 1;
+  }
+
+  if (state === "notWorth") {
+    return -1;
+  }
+
+  return 0;
+}
 
 type HourSwipeCardProps = {
   hour: number;
@@ -44,11 +57,27 @@ export function HourSwipeCard({
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const translateX = useSharedValue(0);
+  const isDragging = useSharedValue(false);
+  const restRatingSV = useSharedValue(ratingToCode(state));
+  const snapRatingSV = useSharedValue(ratingToCode(state));
+  const hasSnapRating = useSharedValue(false);
 
-  const baseColor = theme.backgroundElement;
   const worthColor = theme.ratingWorth;
   const notWorthColor = theme.ratingNotWorth;
-  const restColor = getCommittedTintColor(state, baseColor, worthColor, notWorthColor);
+  const hourLabel = formatHourNumber(hour);
+  const accessibilityRange = formatHourRange(hour, i18n.language);
+  const blockSummary = blocks.map((block) => block.label).join(", ");
+  const accessibilityLabel = [
+    isCurrentHour ? t("today.now") : null,
+    accessibilityRange,
+    blockSummary || null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  useEffect(() => {
+    restRatingSV.value = ratingToCode(state);
+  }, [state, restRatingSV]);
 
   const handleRate = useCallback(
     (worth: boolean) => {
@@ -60,156 +89,211 @@ export function HourSwipeCard({
   const panGesture = Gesture.Pan()
     .activeOffsetX([-15, 15])
     .onUpdate((event) => {
+      isDragging.value = true;
+      hasSnapRating.value = false;
       translateX.value = event.translationX;
     })
     .onEnd((event) => {
-      if (event.translationX > SWIPE_THRESHOLD) {
+      const committed =
+        event.translationX > SWIPE_THRESHOLD
+          ? "worth"
+          : event.translationX < -SWIPE_THRESHOLD
+            ? "notWorth"
+            : null;
+
+      if (committed === "worth") {
+        snapRatingSV.value = 1;
+        hasSnapRating.value = true;
+      } else if (committed === "notWorth") {
+        snapRatingSV.value = -1;
+        hasSnapRating.value = true;
+      }
+      isDragging.value = false;
+
+      if (committed === "worth") {
         translateX.value = withSpring(0);
         runOnJS(handleRate)(true);
         return;
       }
 
-      if (event.translationX < -SWIPE_THRESHOLD) {
+      if (committed === "notWorth") {
         translateX.value = withSpring(0);
         runOnJS(handleRate)(false);
         return;
       }
 
       translateX.value = withSpring(0);
+    })
+    .onFinalize(() => {
+      isDragging.value = false;
     });
 
-  const animatedStyle = useAnimatedStyle(() => ({
+  const cardAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: translateX.value }],
-    backgroundColor: getSwipeTintColor(
-      translateX.value,
-      SWIPE_THRESHOLD,
-      baseColor,
-      worthColor,
-      notWorthColor,
-      restColor,
-    ),
   }));
 
-  const borderColor =
-    state === "unrated" ? theme.textSecondary : theme.backgroundSelected;
+  const tintOverlayStyle = useAnimatedStyle(() => {
+    const activeRestRating = hasSnapRating.value ? snapRatingSV.value : restRatingSV.value;
 
-  const statusIcon = state === "worth" ? "✓" : state === "notWorth" ? "✗" : null;
+    if (!isDragging.value) {
+      if (activeRestRating === 0) {
+        return { opacity: 0 };
+      }
+
+      return {
+        backgroundColor: activeRestRating === 1 ? worthColor : notWorthColor,
+        opacity: RATING_OVERLAY_ALPHA,
+      };
+    }
+
+    const progress = getSwipeTintProgress(translateX.value, SWIPE_THRESHOLD);
+    const dragTarget = translateX.value >= 0 ? 1 : -1;
+    const targetColor = dragTarget === 1 ? worthColor : notWorthColor;
+
+    if (activeRestRating === 0) {
+      return {
+        backgroundColor: targetColor,
+        opacity: progress * RATING_OVERLAY_ALPHA,
+      };
+    }
+
+    const restColor = activeRestRating === 1 ? worthColor : notWorthColor;
+
+    return {
+      backgroundColor: lerpHexColors(restColor, targetColor, progress),
+      opacity: RATING_OVERLAY_ALPHA,
+    };
+  });
+
+  const handleAccessibilityAction = useCallback(
+    (event: { nativeEvent: { actionName: string } }) => {
+      if (event.nativeEvent.actionName === "worth") {
+        handleRate(true);
+        return;
+      }
+
+      if (event.nativeEvent.actionName === "notWorth") {
+        handleRate(false);
+      }
+    },
+    [handleRate],
+  );
 
   return (
-    <View style={styles.wrapper}>
-      <GestureDetector gesture={panGesture}>
-        <Animated.View
-          style={[
-            styles.card,
-            compact && styles.cardCompact,
-            { borderColor, opacity: state === "unrated" ? 1 : 0.85 },
-            animatedStyle,
-          ]}
-        >
-          <View style={styles.headerRow}>
-            <ThemedText type="default" style={styles.timeLabel}>
-              {formatHourRange(hour, i18n.language)}
+    <GestureDetector gesture={panGesture}>
+      <Animated.View
+        accessibilityActions={[
+          { name: "worth", label: t("today.worth") },
+          { name: "notWorth", label: t("today.notWorth") },
+        ]}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="adjustable"
+        onAccessibilityAction={handleAccessibilityAction}
+        style={[
+          styles.card,
+          compact && styles.cardFocused,
+          Shadows.card,
+          {
+            borderColor: isCurrentHour ? theme.accentPrimary : theme.borderSubtle,
+            borderWidth: isCurrentHour ? 1.5 : 1,
+          },
+          cardAnimatedStyle,
+        ]}
+      >
+        <HourDayscape hour={hour} idPrefix={`dayscape-${hour}`} />
+
+        <Animated.View pointerEvents="none" style={[styles.tintOverlay, tintOverlayStyle]} />
+
+        {isCurrentHour ? (
+          <View style={[styles.nowPill, { backgroundColor: theme.accentPrimary }]}>
+            <ThemedText type="smallBold" style={{ color: theme.accentOnPrimary }}>
+              {t("today.now")}
             </ThemedText>
-            {isCurrentHour ? (
-              <ThemedView type="backgroundSelected" style={styles.nowBadge}>
-                <ThemedText type="smallBold">{t("today.now")}</ThemedText>
-              </ThemedView>
-            ) : null}
-            {statusIcon ? (
-              <ThemedText
-                type="subtitle"
-                style={[
-                  styles.statusIcon,
-                  { color: state === "worth" ? theme.ratingWorth : theme.ratingNotWorth },
-                ]}
-              >
-                {statusIcon}
-              </ThemedText>
-            ) : null}
+          </View>
+        ) : null}
+
+        <View style={[styles.content, compact && styles.contentFocused]}>
+          <View style={styles.timeBlock}>
+            <ThemedText style={[styles.hourNumber, compact ? styles.hourNumberFocused : styles.hourNumberDefault]}>
+              {hourLabel}
+            </ThemedText>
           </View>
 
-          <BlockChipRow blocks={blocks} />
-
-          {state === "unrated" ? (
-            <ThemedText type="small" themeColor="textSecondary" style={styles.swipeHint}>
-              ← {t("today.notWorth")} · {t("today.worth")} →
-            </ThemedText>
+          {blocks.length > 0 ? (
+            <View style={styles.blocksColumn}>
+              <BlockChipRow blocks={blocks} variant="solid" direction="column" align="end" />
+            </View>
           ) : null}
-        </Animated.View>
-      </GestureDetector>
-
-      <View style={styles.buttonRow}>
-        <Pressable
-          accessibilityLabel={t("today.notWorth")}
-          accessibilityRole="button"
-          onPress={() => handleRate(false)}
-          style={({ pressed }) => [
-            styles.actionButton,
-            { borderColor: theme.ratingNotWorth, opacity: pressed ? 0.7 : 1 },
-          ]}
-        >
-          <ThemedText style={{ color: theme.ratingNotWorth }}>✗ {t("today.notWorth")}</ThemedText>
-        </Pressable>
-        <Pressable
-          accessibilityLabel={t("today.worth")}
-          accessibilityRole="button"
-          onPress={() => handleRate(true)}
-          style={({ pressed }) => [
-            styles.actionButton,
-            { borderColor: theme.ratingWorth, opacity: pressed ? 0.7 : 1 },
-          ]}
-        >
-          <ThemedText style={{ color: theme.ratingWorth }}>✓ {t("today.worth")}</ThemedText>
-        </Pressable>
-      </View>
-    </View>
+        </View>
+      </Animated.View>
+    </GestureDetector>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    gap: Spacing.two,
-  },
   card: {
-    borderWidth: 2,
-    borderRadius: Spacing.two,
-    padding: Spacing.three,
-    gap: Spacing.two,
+    borderRadius: Radius.xl,
+    minHeight: 112,
+    overflow: "hidden",
   },
-  cardCompact: {
-    padding: Spacing.four,
+  cardFocused: {
+    minHeight: 200,
   },
-  headerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.two,
-    flexWrap: "wrap",
+  tintOverlay: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
   },
-  timeLabel: {
-    flex: 1,
-  },
-  nowBadge: {
-    borderRadius: Spacing.one,
+  nowPill: {
+    position: "absolute",
+    top: Spacing.two,
+    right: Spacing.two,
+    zIndex: 2,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.half,
   },
-  statusIcon: {
-    fontSize: 24,
-    lineHeight: 28,
-  },
-  swipeHint: {
-    textAlign: "center",
-  },
-  buttonRow: {
-    flexDirection: "row",
-    gap: Spacing.two,
-  },
-  actionButton: {
+  content: {
     flex: 1,
-    borderWidth: 1,
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    alignItems: "center",
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    gap: Spacing.three,
+    paddingHorizontal: Spacing.four,
+    paddingBottom: Spacing.three,
+    paddingTop: Spacing.five,
+    zIndex: 1,
+  },
+  contentFocused: {
+    gap: Spacing.four,
+    paddingHorizontal: Spacing.five,
+    paddingBottom: Spacing.four,
+  },
+  timeBlock: {
+    flexShrink: 0,
+  },
+  hourNumber: {
+    fontFamily: Fonts.sansBold,
+    letterSpacing: -2,
+    fontVariant: ["tabular-nums"],
+    color: "#FFFFFF",
+    textShadowColor: "rgba(26, 26, 46, 0.35)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
+  },
+  hourNumberDefault: {
+    fontSize: 48,
+    lineHeight: 52,
+  },
+  hourNumberFocused: {
+    fontSize: 64,
+    lineHeight: 68,
+  },
+  blocksColumn: {
+    flex: 1,
+    minWidth: 0,
+    paddingBottom: Spacing.half,
   },
 });

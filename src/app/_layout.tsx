@@ -15,6 +15,7 @@ import { I18nProvider } from "@/common/i18n/I18nProvider";
 import { setAppLocale } from "@/common/i18n";
 import { resolveColorScheme } from "@/constants/resolve-color-scheme";
 import { Colors } from "@/constants/theme";
+import { useAppFonts } from "@/hooks/use-app-fonts";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
 function LoadingScreen({ message }: { message: string }) {
@@ -30,6 +31,7 @@ function AppContent() {
   const resolvedScheme = resolveColorScheme(colorScheme);
   const theme = Colors[resolvedScheme];
   const dbState = useAppDbReady();
+  const { loaded: fontsLoaded } = useAppFonts();
   const { t } = useTranslation();
 
   const navigationTheme = useMemo(
@@ -99,11 +101,20 @@ function AppContent() {
     );
   }
 
+  if (!fontsLoaded) {
+    return (
+      <>
+        <StatusBar style="auto" />
+        <LoadingScreen message={t("errors.migrating")} />
+      </>
+    );
+  }
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style="auto" />
       <ThemeProvider value={navigationTheme}>
-        <AppProfileProvider profile={dbState.profile}>
+        <AppProfileProvider initialProfile={dbState.profile}>
           <AnimatedSplashOverlay />
           <AppTabs />
         </AppProfileProvider>

@@ -6,7 +6,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedTextInput } from "@/components/themed-text-input";
 import { ThemedView } from "@/components/themed-view";
 import type { ScheduleBlock } from "@/common/db/types";
-import { Spacing } from "@/constants/theme";
+import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 import {
@@ -192,7 +192,7 @@ function BlockEditorForm({
               key={preset}
               accessibilityRole="button"
               onPress={() => applyPreset(preset)}
-              style={[styles.presetButton, { borderColor: theme.backgroundSelected }]}
+              style={[styles.presetButton, { borderColor: theme.borderSubtle }]}
             >
               <ThemedText type="small">{t(`schedule.presets.${preset}`)}</ThemedText>
             </Pressable>
@@ -213,7 +213,7 @@ function BlockEditorForm({
               onPress={() => {
                 void handleDelete();
               }}
-              style={[styles.deleteButton, { borderColor: theme.backgroundSelected }]}
+              style={[styles.deleteButton, { borderColor: theme.borderSubtle }]}
             >
               <ThemedText type="default">{t("schedule.editor.delete")}</ThemedText>
             </Pressable>
@@ -224,9 +224,11 @@ function BlockEditorForm({
             onPress={() => {
               void handleSave();
             }}
-            style={[styles.saveButton, { borderColor: theme.backgroundSelected }]}
+            style={[styles.saveButton, { backgroundColor: theme.accentPrimary }]}
           >
-            <ThemedText type="default">{t("schedule.editor.save")}</ThemedText>
+            <ThemedText type="default" style={{ color: theme.accentOnPrimary }}>
+              {t("schedule.editor.save")}
+            </ThemedText>
           </Pressable>
         </View>
 
@@ -321,7 +323,7 @@ const styles = StyleSheet.create({
   presetButton: {
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.one,
-    borderRadius: Spacing.one,
+    borderRadius: Radius.pill,
     borderWidth: 1,
   },
   actions: {
@@ -330,15 +332,14 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   saveButton: {
-    paddingHorizontal: Spacing.three,
+    paddingHorizontal: Spacing.four,
     paddingVertical: Spacing.two,
-    borderRadius: Spacing.one,
-    borderWidth: 1,
+    borderRadius: Radius.pill,
   },
   deleteButton: {
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
-    borderRadius: Spacing.one,
+    borderRadius: Radius.pill,
     borderWidth: 1,
   },
 });

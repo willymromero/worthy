@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { Spacing } from "@/constants/theme";
+import { Fonts, Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 import { BLOCK_COLOR_SWATCHES } from "../constants/block-color-presets";
@@ -55,7 +55,7 @@ export function BlockColorPicker({
         style={[
           styles.hexInput,
           {
-            borderColor: theme.backgroundSelected,
+            borderColor: theme.borderSubtle,
             color: theme.text,
             backgroundColor: theme.backgroundElement,
           },
@@ -76,15 +76,16 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   swatch: {
-    width: 28,
-    height: 28,
-    borderRadius: Spacing.one,
+    width: 32,
+    height: 32,
+    borderRadius: Radius.sm,
   },
   hexInput: {
     borderWidth: 1,
-    borderRadius: Spacing.one,
-    paddingHorizontal: Spacing.two,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     fontSize: 16,
+    fontFamily: Fonts.sans,
   },
 });

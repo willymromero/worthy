@@ -16,7 +16,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
   return (
     <Text
       style={[
-        { color: textColor },
+        { color: textColor, fontFamily: Fonts.sans },
         type === 'default' && styles.default,
         type === 'title' && styles.title,
         type === 'small' && styles.small,
@@ -36,35 +36,37 @@ const styles = StyleSheet.create({
   small: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: 500,
+    fontFamily: Fonts.sans,
   },
   smallBold: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: 700,
+    fontFamily: Fonts.sansBold,
   },
   default: {
     fontSize: 16,
     lineHeight: 24,
-    fontWeight: 500,
+    fontFamily: Fonts.sans,
   },
   title: {
-    fontSize: 48,
-    fontWeight: 600,
-    lineHeight: 52,
+    fontSize: 40,
+    fontFamily: Fonts.sansBold,
+    lineHeight: 44,
   },
   subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
-    fontWeight: 600,
+    fontSize: 28,
+    lineHeight: 36,
+    fontFamily: Fonts.sansSemiBold,
   },
   link: {
     lineHeight: 30,
     fontSize: 14,
+    fontFamily: Fonts.sans,
   },
   linkPrimary: {
     lineHeight: 30,
     fontSize: 14,
+    fontFamily: Fonts.sans,
   },
   code: {
     fontFamily: Fonts.mono,

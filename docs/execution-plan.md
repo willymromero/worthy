@@ -88,10 +88,12 @@ Update the **Plan registry** (§3) when status changes.
 | **P03** | [App Shell](#p03--app-shell) | 2 | — | `done` | P02 |
 | **P04** | [Today — Core Loop](#p04--today--core-loop) | 3 | F1, F2b, F3, F3b, F5† | `done` | P03 |
 | **P04a** | [Swipe Direction Fade](#p04a--swipe-direction-fade) | 3 | F1 | `done` | P04 |
+| **P04b** | [Swipe Tint Interpolation](#p04b--swipe-tint-interpolation) | 3 | F1 | `done` | P04a |
+| **P09** | [Visual Redesign — Soft Neo-Brutal Pastel](#p09--visual-redesign--soft-neo-brutal-pastel) | theme | NFR | `done` | P04b |
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `done` | P04 |
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `done` | P04 |
 | **P05c** | [Contribution Grid UX](#p05c--contribution-grid-ux) | 4 | F2 | `done` | P05a |
-| **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b |
+| **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b, P09 |
 | **P08** | [System Dark Mode](#p08--system-dark-mode) | 2 | NFR | `done` | P03 |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
 
@@ -102,7 +104,7 @@ Update the **Plan registry** (§3) when status changes.
 
 **Active:** P06 — Data — Backup (`backlog`)
 
-**Next up:** P06 (P08 system dark mode complete)
+**Next up:** P06 (P09 visual redesign complete)
 
 ---
 
@@ -114,6 +116,9 @@ flowchart TD
   P02[P02: Platform — tz + i18n]
   P03[P03: App shell]
   P04[P04: Today core loop]
+  P04a[P04a: Swipe fade]
+  P04b[P04b: Tint interpolation]
+  P09[P09: UI redesign]
   P05a[P05a: Heatmap]
   P05b[P05b: Schedule planner]
   P06[P06: Backup]
@@ -122,8 +127,12 @@ flowchart TD
   P01 --> P02
   P02 --> P03
   P03 --> P04
+  P04 --> P04a
+  P04a --> P04b
+  P04b --> P09
   P04 --> P05a
   P04 --> P05b
+  P09 --> P06
   P05b --> P06
   P05a --> P07
   P05b --> P07
@@ -311,6 +320,77 @@ flowchart TD
 
 ---
 
+### P04b — Swipe Tint Interpolation
+
+| | |
+| --- | --- |
+| **Slices** | [Slice 3](./implementation-spec.md#7-slice-3--hour-ratings-today-tab-core) (extend REQ-3.15) |
+| **Features** | F1 |
+| **Goal** | During pan, interpolate background from **current rest tint** to directional target; keep commit-snap (no fade through base) |
+| **Priority** | Urgent — before P06 / P09 / other features |
+| **User value** | Smooth color morph on first rate and when changing an existing rating |
+
+**Includes**
+
+- `getSwipeTintColor` blends `restColor → committedTarget` (not always `baseColor → target`)
+- Committed target = full-blend worth/not-worth tint (same as `getCommittedTintColor`)
+- `MAX_TINT_BLEND` raised from `0.35` → `0.55` for stronger drag feedback
+- Keep `isDragging` / `restColorSV` snap-on-commit in `HourSwipeCard`
+- Extend U-3.5: unrated path; re-rate opposite direction morphs from current rest; same-direction stays near current tint
+- Doc sync: product-plan §6.1, implementation-spec REQ-3.15 / AC-3.12
+
+**Entry criteria**
+
+- P04a `done`
+
+**Exit criteria**
+
+- [x] AC-3.12 (rest→target interpolation + commit snap)
+- [x] U-3.5 extended tests pass
+- [x] Manual: list + modal — first rate + flip rating show smooth morph
+- [x] `npm test` + lint green
+
+**Spec reference:** implementation-spec §7 · product-plan §6.1
+
+---
+
+### P09 — Visual Redesign — Soft Neo-Brutal Pastel
+
+| | |
+| --- | --- |
+| **Slices** | Theme / shell NFR (no new product feature ID) |
+| **Features** | Visual system |
+| **Goal** | Apply soft neo-brutal pastel language (cream background, terracotta/mint/gold accents, large radii, floating dark dock) across Today + Schedule |
+| **User value** | Warmer, more polished app feel without changing UX structure |
+
+**Defaults (locked)**
+
+- Scope: full surface polish — tokens, typography, tab chrome, Today/Schedule cards, modals, heatmap, week grid, CTAs (layouts unchanged)
+- Appearance: keep system light/dark; light = cream/pastels; dark = warm charcoal + muted pastels
+- Semantic rating greens/reds stay distinct from schedule block colors
+- No geometric splash/onboarding art (defer to P07 onboarding if desired)
+
+**Includes**
+
+- Tokens in `src/constants/colors.ts`, radius/shadow in metrics/theme
+- Geometric sans via `expo-font`; update `ThemedText` / web `global.css`
+- Floating dark dock polish on web; native tabs themed to match
+- Restyle hour cards, rate CTA, contribution grid, schedule week grid / chips / editor chrome
+
+**Entry criteria**
+
+- P04b `done`
+
+**Exit criteria**
+
+- [x] Light + dark smoke on Today and Schedule tabs
+- [x] Themed-components rule still holds (no hardcoded UI colors)
+- [x] Changelog updated under `[Unreleased]`
+
+**Spec reference:** product-plan §9 · `.cursor/rules/themed-components.mdc`
+
+---
+
 ### P05a — Today — Heatmap
 
 | | |
@@ -426,6 +506,7 @@ flowchart TD
 **Entry criteria**
 
 - P05b `done` (needs `schedule_block` in backup)
+- P09 `done` (visual system stable before backup UI)
 - P01 `done` (ratings + profile)
 
 **Exit criteria**
@@ -546,7 +627,10 @@ Skip: refactors, internal-only chores, commit-level noise.
 | 2026-06-12 | P05b marked `done` — weekly schedule blocks, color picker, Today hour chips (F4, F5) |
 | 2026-06-13 | P05c marked `done` — adaptive contribution grid, full-width cells, week-strip mode |
 | 2026-06-13 | P08 marked `done` — system dark mode (device preference only) |
+| 2026-07-25 | v1.2 — P04b (urgent swipe tint interpolation) + P09 (UI redesign) inserted before P06; focus reordered |
+| 2026-07-25 | P04b marked `done` — rest→target swipe tint interpolation |
+| 2026-07-25 | P09 marked `done` — soft neo-brutal pastel visual system |
 
 ---
 
-_Document version: 1.1 · Companion to [implementation-spec.md](./implementation-spec.md), [product-plan.md](./product-plan.md), and [changelog.md](../changelog.md)_
+_Document version: 1.2 · Companion to [implementation-spec.md](./implementation-spec.md), [product-plan.md](./product-plan.md), and [changelog.md](../changelog.md)_

@@ -171,7 +171,7 @@ Rating an hour always means the same thing, whether the user swipes **in the lis
 - Once swiped, the hour updates immediately in the list, progress counter, and contribution grid.
 - User may **change** a rating (P1) via tap → re-swipe or action sheet.
 - Swipe uses `react-native-gesture-handler` + `react-native-reanimated` (already in `package.json`).
-- During pan, background color interpolates from neutral → directional tint proportional to swipe distance; at rest, committed state uses static worth/not-worth tint.
+- During pan, background color interpolates from **current rest tint** → directional committed tint proportional to swipe distance; at rest, committed state uses static worth/not-worth tint. On commit release, tint snaps to the new rest color (position may spring back without fading through neutral base).
 - **No hour is optional.** Every visible row must eventually receive a swipe. Unrated rows stay visually prominent until rated.
 
 **Edge cases**

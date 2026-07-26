@@ -21,19 +21,21 @@ export function buildHourViewModels(
   const ratingByHour = new Map(ratings.map((rating) => [rating.hour, rating]));
   const weekday = getScheduleWeekday(date, timezone);
 
-  return visibleHours.map((hour) => {
-    const rating = ratingByHour.get(hour);
-    const blocks = getBlocksForHour(weekday, hour, scheduleBlocks).map((block) => ({
-      id: block.id,
-      label: block.label,
-      color: block.color,
-    }));
+  return visibleHours
+    .map((hour) => {
+      const rating = ratingByHour.get(hour);
+      const blocks = getBlocksForHour(weekday, hour, scheduleBlocks).map((block) => ({
+        id: block.id,
+        label: block.label,
+        color: block.color,
+      }));
 
-    return {
-      hour,
-      state: rating ? ratingToState(rating.worth) : "unrated",
-      isCurrentHour: hour === currentHour,
-      blocks,
-    };
-  });
+      return {
+        hour,
+        state: rating ? ratingToState(rating.worth) : "unrated",
+        isCurrentHour: hour === currentHour,
+        blocks,
+      };
+    })
+    .toReversed();
 }

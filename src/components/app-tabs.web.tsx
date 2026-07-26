@@ -11,9 +11,9 @@ import { useTranslation } from "react-i18next";
 
 import { TAB_ROUTES } from "@/constants/tab-routes";
 import { ThemedText } from "./themed-text";
-import { ThemedView } from "./themed-view";
 
-import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { MaxContentWidth, Radius, Shadows, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function AppTabs() {
   const { t } = useTranslation();
@@ -29,6 +29,9 @@ export default function AppTabs() {
           <TabTrigger name={TAB_ROUTES.schedule} href="/schedule" asChild>
             <TabButton>{t("tabs.schedule")}</TabButton>
           </TabTrigger>
+          <TabTrigger name={TAB_ROUTES.options} href="/options" asChild>
+            <TabButton>{t("tabs.options")}</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -36,25 +39,35 @@ export default function AppTabs() {
 }
 
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+  const theme = useTheme();
+
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
-        type={isFocused ? "backgroundSelected" : "backgroundElement"}
-        style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? "text" : "textSecondary"}>
+      <View
+        style={[
+          styles.tabButtonView,
+          isFocused && { backgroundColor: theme.tabBarActive },
+        ]}
+      >
+        <ThemedText
+          type="smallBold"
+          style={{ color: isFocused ? theme.accentOnPrimary : theme.tabBarInactive }}
+        >
           {children}
         </ThemedText>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }
 
 export function CustomTabList(props: TabListProps) {
+  const theme = useTheme();
+
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
+      <View style={[styles.innerContainer, { backgroundColor: theme.tabBar }, Shadows.dock]}>
         {props.children}
-      </ThemedView>
+      </View>
     </View>
   );
 }
@@ -70,20 +83,22 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.five,
+    paddingHorizontal: Spacing.three,
+    borderRadius: Radius.xl,
     flexDirection: "row",
     alignItems: "center",
     flexGrow: 1,
-    gap: Spacing.two,
+    gap: Spacing.one,
     maxWidth: MaxContentWidth,
   },
   pressed: {
-    opacity: 0.7,
+    opacity: 0.85,
   },
   tabButtonView: {
-    paddingVertical: Spacing.one,
+    paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.three,
+    borderRadius: Radius.lg,
+    minWidth: 88,
+    alignItems: "center",
   },
 });

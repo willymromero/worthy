@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ThemedText } from "@/components/themed-text";
 import type { ScheduleBlock } from "@/common/db/types";
-import { Spacing } from "@/constants/theme";
+import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 import { getBlocksForHour } from "../mappers/get-blocks-for-hour";
@@ -69,7 +69,7 @@ export function WeekGrid({ blocks, weekStartsOn, onCellPress }: WeekGridProps) {
                     styles.cell,
                     {
                       backgroundColor: theme.backgroundElement,
-                      borderColor: theme.backgroundSelected,
+                      borderColor: theme.borderSubtle,
                     },
                     primaryBlock && {
                       backgroundColor: hexWithOpacity(primaryBlock.color, 0.35),
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     width: 72,
     minHeight: 28,
     borderWidth: 1,
-    borderRadius: Spacing.half,
+    borderRadius: Radius.sm,
     padding: Spacing.half,
     justifyContent: "center",
   },

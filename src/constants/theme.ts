@@ -8,7 +8,7 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 export { Colors, type ThemeColor } from './colors';
-export { MaxContentWidth, Spacing } from './metrics';
+export { MaxContentWidth, Radius, Shadows, Spacing } from './metrics';
 export {
   getScrollIndicatorStyle,
   ScreenContentColumn,
@@ -17,23 +17,25 @@ export {
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    sans: 'PlusJakartaSans_500Medium',
+    sansBold: 'PlusJakartaSans_700Bold',
+    sansSemiBold: 'PlusJakartaSans_600SemiBold',
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
-    sans: 'normal',
+    sans: 'PlusJakartaSans_500Medium',
+    sansBold: 'PlusJakartaSans_700Bold',
+    sansSemiBold: 'PlusJakartaSans_600SemiBold',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
   },
   web: {
     sans: 'var(--font-display)',
+    sansBold: 'var(--font-display)',
+    sansSemiBold: 'var(--font-display)',
     serif: 'var(--font-serif)',
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',

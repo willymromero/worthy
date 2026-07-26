@@ -11,15 +11,15 @@ export default function AppTabs() {
   return (
     <NativeTabs
       disableTransparentOnScrollEdge
-      backgroundColor={theme.background}
-      indicatorColor={theme.backgroundElement}
+      backgroundColor={theme.tabBar}
+      indicatorColor={theme.tabBarActive}
       labelStyle={{
-        color: theme.textSecondary,
-        selected: { color: theme.text },
+        color: theme.tabBarInactive,
+        selected: { color: theme.accentOnPrimary },
       }}
       iconColor={{
-        default: theme.textSecondary,
-        selected: theme.text,
+        default: theme.tabBarInactive,
+        selected: theme.accentOnPrimary,
       }}
     >
       <NativeTabs.Trigger name={TAB_ROUTES.today}>
@@ -32,6 +32,14 @@ export default function AppTabs() {
 
       <NativeTabs.Trigger name={TAB_ROUTES.schedule}>
         <NativeTabs.Trigger.Label>{t("tabs.schedule")}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          src={require("@/assets/images/tabIcons/explore.png")}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name={TAB_ROUTES.options}>
+        <NativeTabs.Trigger.Label>{t("tabs.options")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require("@/assets/images/tabIcons/explore.png")}
           renderingMode="template"

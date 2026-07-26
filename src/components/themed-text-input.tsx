@@ -1,6 +1,6 @@
 import { StyleSheet, TextInput, type TextInputProps } from "react-native";
 
-import { Spacing } from "@/constants/theme";
+import { Fonts, Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
 export type ThemedTextInputProps = TextInputProps;
@@ -14,7 +14,7 @@ export function ThemedTextInput({ style, placeholderTextColor, ...rest }: Themed
       style={[
         styles.input,
         {
-          borderColor: theme.backgroundSelected,
+          borderColor: theme.borderSubtle,
           color: theme.text,
           backgroundColor: theme.backgroundElement,
         },
@@ -28,9 +28,10 @@ export function ThemedTextInput({ style, placeholderTextColor, ...rest }: Themed
 const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
-    borderRadius: Spacing.one,
-    paddingHorizontal: Spacing.two,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     fontSize: 16,
+    fontFamily: Fonts.sans,
   },
 });

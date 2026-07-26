@@ -1,18 +1,28 @@
 {
   "tabs": {
     "today": "Today",
-    "schedule": "Schedule"
+    "schedule": "Schedule",
+    "options": "Options"
   },
   "today": {
     "title": "Today",
     "progress": "{{rated}} / {{total}} hours rated",
     "rateHours": "Rate hours",
     "rateHoursLeft": "Rate hours · {{count}} left",
+    "rateStatus": {
+      "allDone": "All done",
+      "pending_one": "{{count}} pending",
+      "pending_other": "{{count}} pending",
+      "accessibilityAllDone": "All hours rated. Open rate hours.",
+      "accessibilityPending_one": "Rate hours, {{count}} hour pending",
+      "accessibilityPending_other": "Rate hours, {{count}} hours pending"
+    },
     "hoursLeft_one": "{{count}} hour left",
     "hoursLeft_other": "{{count}} hours left",
     "worth": "Worth it",
     "notWorth": "Not worth",
     "now": "now",
+    "dayscapeA11y": "Day scene at hour {{hour}}",
     "hourGrid": {
       "unrated": "Unrated hour",
       "worth": "Worth hour",
@@ -69,6 +79,28 @@
       "cancel": "Cancel",
       "invalidColor": "Color must be #RRGGBB hex"
     }
+  },
+  "options": {
+    "title": "Options",
+    "subtitle": "Debug tools for development and usability testing",
+    "debugSection": "Database",
+    "resetDescription": "Deletes all hour ratings, schedule blocks, and profile data, then creates a fresh profile.",
+    "resetButton": "Clear all data",
+    "resetting": "Clearing…",
+    "cancel": "Cancel",
+    "resetConfirmTitle": "Clear all data?",
+    "resetConfirmMessage": "This removes every rating, schedule block, and profile row. You will return to Today with a fresh profile.",
+    "resetConfirm": "Clear data",
+    "resetSuccessTitle": "Data cleared",
+    "resetSuccessMessage": "All ratings, schedule blocks, and profile data were removed. A fresh profile is ready.",
+    "resetErrorTitle": "Could not clear data",
+    "resetError": "Something went wrong while resetting the database.",
+    "dayscapeDemoSection": "Dayscape preview",
+    "dayscapeDemoDescription": "Temporary preview of all 24 hour cards from 00 through 23.",
+    "dayscapeDemoOpen": "Preview 24h dayscape",
+    "dayscapeDemoClose": "Close",
+    "dayscapeDemoTitle": "24 hour dayscape",
+    "dayscapeDemoSubtitle": "00 → 23 · dawn, day, dusk, and night"
   },
   "onboarding": {
     "honest1": "Every hour counts. Swipe right if it was worth it.",

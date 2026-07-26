@@ -44,5 +44,14 @@ describe("hour-to-view-model", () => {
       expect(hours.find((hour) => hour.hour === 9)?.state).toBe("notWorth");
       expect(hours.find((hour) => hour.hour === 0)?.state).toBe("unrated");
     });
+
+    it("returns visible hours in descending order (current hour first)", () => {
+      const hours = buildHourViewModels("2026-06-12", NYC, [], instantAt1430);
+
+      expect(hours.map((hour) => hour.hour)).toEqual([
+        14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+      ]);
+      expect(hours[0]?.isCurrentHour).toBe(true);
+    });
   });
 });

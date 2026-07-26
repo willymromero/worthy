@@ -1,5 +1,5 @@
 const DRAG_EPSILON = 0.5;
-const MAX_TINT_BLEND = 0.35;
+export const MAX_TINT_BLEND = 0.55;
 
 export function getSwipeTintProgress(translateX: number, threshold: number): number {
   "worklet";
@@ -29,6 +29,19 @@ function toHexColor(red: number, green: number, blue: number): string {
       .padStart(2, "0");
 
   return `#${channel(red)}${channel(green)}${channel(blue)}`;
+}
+
+export function lerpHexColors(fromColor: string, toColor: string, progress: number): string {
+  "worklet";
+  const t = Math.min(Math.max(progress, 0), 1);
+  const [fromRed, fromGreen, fromBlue] = parseHexColor(fromColor);
+  const [toRed, toGreen, toBlue] = parseHexColor(toColor);
+
+  return toHexColor(
+    fromRed + (toRed - fromRed) * t,
+    fromGreen + (toGreen - fromGreen) * t,
+    fromBlue + (toBlue - fromBlue) * t,
+  );
 }
 
 export function blendHexColors(baseColor: string, targetColor: string, progress: number): string {
@@ -75,7 +88,10 @@ export function getSwipeTintColor(
   }
 
   const progress = getSwipeTintProgress(translateX, threshold);
-  const targetColor = translateX > 0 ? worthColor : notWorthColor;
+  const targetCommitted =
+    translateX > 0
+      ? blendHexColors(baseColor, worthColor, 1)
+      : blendHexColors(baseColor, notWorthColor, 1);
 
-  return blendHexColors(baseColor, targetColor, progress);
+  return lerpHexColors(restColor, targetCommitted, progress);
 }

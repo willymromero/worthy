@@ -342,7 +342,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 | REQ-3.12 | Rating stores `timezone` snapshot at swipe time |
 | REQ-3.13 | `HourDayGrid` — one cell per visible hour: gray (unrated), green (worth), red (not worth); §6.2b |
 | REQ-3.14 | Re-swipe same row updates rating (not deferred to Slice 7) |
-| REQ-3.15 | During horizontal pan on `HourSwipeCard`, background tint fades toward `ratingWorth` (right) or `ratingNotWorth` (left) proportional to `\|translateX\| / SWIPE_THRESHOLD` |
+| REQ-3.15 | During horizontal pan on `HourSwipeCard`, background tint interpolates from **current rest tint** toward the committed worth/not-worth tint for the swipe direction, proportional to `\|translateX\| / SWIPE_THRESHOLD`; on commit, tint snaps to the new rest color (no fade through neutral base) |
 
 ### 7.2 Acceptance Criteria
 
@@ -359,7 +359,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 - [ ] **AC-3.11** Hour grid shows 0..currentHour today; 24 cells for past day; future hours not shown.
 - [x] **AC-3.12** Dragging right on unrated row shows progressively greener background before release; dragging left shows progressively redder background.
 - [x] **AC-3.12** Tint resets to neutral on incomplete swipe (snap-back).
-- [x] **AC-3.12** After committed rating, static worth/not-worth tint shows at rest; re-swipe shows directional fade again.
+- [x] **AC-3.12** After committed rating, static worth/not-worth tint shows at rest; re-swipe morphs smoothly from current rest tint toward the opposite direction (no jump through neutral base).
 
 ### 7.3 Unit Tests
 
@@ -369,7 +369,7 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 | U-3.2 | `useHourlySwipeQueue` returns only unrated visible hours, sorted |
 | U-3.3 | Progress: 3 rated of 11 visible → `3/11` |
 | U-3.4 | `getHourCellColor`: null → gray; worth → green; not worth → red |
-| U-3.5 | `getSwipeTintProgress` / `getSwipeTintColor`: progress scales with distance; right → worth tint, left → not-worth tint |
+| U-3.5 | `getSwipeTintProgress` / `getSwipeTintColor`: progress scales with distance; right → worth tint, left → not-worth tint; blends from `restColor` toward committed target (not always from neutral base); re-rate opposite direction morphs smoothly |
 
 ### 7.4 Integration Tests
 

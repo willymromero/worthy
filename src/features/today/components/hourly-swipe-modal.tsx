@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { Spacing } from "@/constants/theme";
+import { Radius, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
 import { useHourlySwipeQueue } from "../hooks/use-hourly-swipe-queue";
 import type { HourViewModel } from "../types/hour-rating";
@@ -24,6 +25,7 @@ export function HourlySwipeModal({
   onRateHour,
 }: HourlySwipeModalProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const { current, isComplete, total, remaining } = useHourlySwipeQueue(hours);
   const currentPosition = total - remaining + 1;
 
@@ -61,9 +63,11 @@ export function HourlySwipeModal({
                   accessibilityLabel={t("today.modal.done")}
                   accessibilityRole="button"
                   onPress={onClose}
-                  style={styles.doneButton}
+                  style={[styles.doneButton, { backgroundColor: theme.accentPrimary }]}
                 >
-                  <ThemedText type="default">{t("today.modal.done")}</ThemedText>
+                  <ThemedText type="default" style={{ color: theme.accentOnPrimary }}>
+                    {t("today.modal.done")}
+                  </ThemedText>
                 </Pressable>
               </View>
             ) : current ? (
@@ -117,6 +121,6 @@ const styles = StyleSheet.create({
   doneButton: {
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.two,
+    borderRadius: Radius.pill,
   },
 });
