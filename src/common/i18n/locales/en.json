@@ -102,7 +102,31 @@
     "dayscapeDemoOpen": "Preview 24h dayscape",
     "dayscapeDemoClose": "Close",
     "dayscapeDemoTitle": "24 hour dayscape",
-    "dayscapeDemoSubtitle": "00 → 23 · dawn, day, dusk, and night"
+    "dayscapeDemoSubtitle": "00 → 23 · dawn, day, dusk, and night",
+    "backup": {
+      "sectionTitle": "Backup",
+      "sectionDescription": "Export your ratings and schedule to a JSON file, or import a backup from another device.",
+      "schemaVersionLabel": "Backup format v1",
+      "export": "Export backup",
+      "import": "Import backup",
+      "exporting": "Exporting…",
+      "importing": "Importing…",
+      "exportSuccessTitle": "Backup ready",
+      "exportWebMessage": "Backup export on web is limited in v1. Use the iOS or Android app to share a backup file.",
+      "importSuccessTitle": "Backup imported",
+      "importSuccessMessage": "Your ratings and schedule were restored from the backup file.",
+      "importModeTitle": "Import backup",
+      "importModeMessage": "Merge keeps newer records. Replace clears current ratings and schedule blocks first.",
+      "importModeMerge": "Merge",
+      "importModeReplace": "Replace all",
+      "importModeCancel": "Cancel",
+      "errorTitle": "Backup failed",
+      "errorInvalidJson": "The selected file is not valid JSON.",
+      "errorUnsupportedVersion": "This backup uses an unsupported format version.",
+      "errorValidation": "The backup file failed validation.",
+      "errorSharingUnavailable": "Sharing is not available on this device.",
+      "errorWebImport": "Import on web is not supported in v1. Use the iOS or Android app."
+    }
   },
   "onboarding": {
     "honest1": "Every hour counts. Swipe right if it was worth it.",

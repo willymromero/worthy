@@ -94,7 +94,7 @@
 | F3b | Hourly swipe mode (button → one hour at a time) | Today                 | P0       |
 | F4  | Weekly schedule planner (recurring blocks + colors) | Schedule            | P0       |
 | F5  | Swipe overrides schedule (no auto-rating)    | Today                    | P0       |
-| F6  | Versioned JSON export/import backup          | Schedule (settings area) | P0       |
+| F6  | Versioned JSON export/import backup          | Options                  | P0       |
 | F10 | Internationalization (i18n)                | Global                   | P0       |
 | F7  | Past-day review & edit swipes                | Today                    | P1       |
 | F8  | Week-at-a-glance schedule view               | Schedule                 | P1       |
@@ -105,18 +105,15 @@
 
 ## 5. Tab Architecture
 
-The app uses **two bottom tabs**, matching the existing Expo Router shell (`src/app/index.tsx`, `src/app/explore.tsx` → rename/repurpose).
+The app uses **three bottom tabs** (Today, Schedule, Options).
 
 ```
 ┌─────────────────────────────────────┐
 │            Worthy Header            │
 ├─────────────────────────────────────┤
-│                                     │
 │         [ Tab Content ]             │
-│                                     │
 ├─────────────────────────────────────┤
-│   Today          │    Schedule      │
-│   (swipe)        │    (plan)        │
+│  Today  │  Schedule  │   Options    │
 └─────────────────────────────────────┘
 ```
 
@@ -131,23 +128,27 @@ Primary daily loop:
 4. **"Rate hours" button** — opens **hourly swipe mode**: a focused, one-card-at-a-time flow for users who prefer batch rating instead of scrolling the list.
 5. Quick date picker to review past days (P1). Past days show all 24 hours; every hour must be swiped.
 
-### Tab 2 — **Schedule** (`src/app/explore.tsx` → rename route to `schedule.tsx`)
+### Tab 2 — **Schedule** (`src/app/schedule.tsx`)
 
-Planning and secondary features:
+Planning:
 
 1. Weekly schedule editor (sleep, workout, study, custom labels).
-2. Week calendar preview showing planned blocks.
-3. Data management: **Export backup**, **Import backup**, schema version info.
-4. Future: stats, streaks, settings.
+2. Week grid showing planned blocks with user-chosen colors.
 
-**Route rename plan:**
+### Tab 3 — **Options** (`src/app/options.tsx`)
 
-| Current   | New        | Label    |
-| --------- | ---------- | -------- |
-| `index`   | `index`    | Today    |
-| `explore` | `schedule` | Schedule |
+Data and debug tools:
 
-Update `src/components/app-tabs.tsx` labels and icons accordingly.
+1. **Export backup** / **Import backup** (F6) — versioned JSON v1, merge or replace.
+2. Clear all data (development / testing reset).
+
+**Routes:**
+
+| Route      | Label    |
+| ---------- | -------- |
+| `index`    | Today    |
+| `schedule` | Schedule |
+| `options`  | Options  |
 
 ---
 
@@ -510,9 +511,9 @@ Enforced at the data layer:
 
 See [Section 7](#7-data-model--json-backup-format) for the full schema.
 
-**UX**
+**UX (Options tab)**
 
-- **Export:** Share sheet / save file → `worthy-backup-YYYY-MM-DD.json`.
+- **Export:** Share sheet / save file → `worthy-backup-v1-YYYY-MM-DD.json`.
 - **Import:** File picker → validate schema version → merge or replace (user chooses).
 - **Merge policy (default):** newer `updatedAt` wins per entity; document conflict rules in import dialog.
 

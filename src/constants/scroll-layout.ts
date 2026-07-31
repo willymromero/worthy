@@ -1,4 +1,4 @@
-import { MaxContentWidth, Spacing } from "./metrics";
+import { MaxContentWidth, Spacing } from "./spacing";
 
 /** Padded, centered content column for full-bleed scroll surfaces. */
 export const ScreenContentColumn = {

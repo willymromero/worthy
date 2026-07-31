@@ -13,12 +13,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **P06 — Backup (F6)**: export / import versioned JSON backup v1 with merge and replace modes on the Options tab
 - **Today — Hour dayscape cards**: each hour swipe card shows its own sky scene (sun/moon arc, mountain right, pine by the hour) progressing through the day; rating tints overlay the scene
 - **P04b — Swipe tint interpolation (F1)**: hour cards morph smoothly from current rest tint toward worth/not-worth while dragging; commit snap preserved on release
 - **P09 — Visual redesign**: cream/pastel light theme and warm charcoal dark theme, Plus Jakarta Sans typography, terracotta accents, large card radii, floating dark tab dock
 
 ### Changed
 
+- **P06 — Backup infrastructure**: `expo-sharing`, `expo-document-picker`, and `expo-file-system/legacy` for mobile export/import; Maestro E2E scaffold under `e2e/`
 - **P04b — Swipe feedback**: drag tint interpolates from current rating color (not neutral base); stronger blend cap (0.55)
 - **P09 — UI polish**: Today rate CTA, hour cards, contribution grid, schedule week grid, block editor, and tab bar restyled to soft neo-brutal pastel language
 - `docs/execution-plan.md` — grouped build plans (P01–P07) with plan management workflow

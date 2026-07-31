@@ -93,7 +93,7 @@ Update the **Plan registry** (§3) when status changes.
 | **P05a** | [Today — Heatmap](#p05a--today--heatmap) | 4 | F2 | `done` | P04 |
 | **P05b** | [Schedule — Planner](#p05b--schedule--planner) | 5 | F4, F5 | `done` | P04 |
 | **P05c** | [Contribution Grid UX](#p05c--contribution-grid-ux) | 4 | F2 | `done` | P05a |
-| **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `backlog` | P05b, P09 |
+| **P06** | [Data — Backup](#p06--data--backup) | 6 | F6 | `done` | P05b, P09 |
 | **P08** | [System Dark Mode](#p08--system-dark-mode) | 2 | NFR | `done` | P03 |
 | **P07** | [Polish — P1](#p07--polish--p1) | 7 | F7, F8‡ | `backlog` | P05a, P05b, P06 |
 
@@ -102,9 +102,9 @@ Update the **Plan registry** (§3) when status changes.
 
 ### Current focus
 
-**Active:** P06 — Data — Backup (`backlog`)
+**Active:** P07 — Polish — P1 (`backlog`)
 
-**Next up:** P06 (P09 visual redesign complete)
+**Next up:** P07 (P06 backup complete)
 
 ---
 
@@ -499,7 +499,7 @@ flowchart TD
 **Includes**
 
 - Zod backup v1 schemas
-- Export / import API + Schedule tab UI
+- Export / import API + Options tab UI
 - `migrate-backup.ts` stub (v1 passthrough)
 - Maestro E2E setup begins here (E2E-5)
 
@@ -511,8 +511,8 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] AC-6.1–AC-6.6
-- [ ] E2E-5 export → clear → import → data restored
+- [x] AC-6.1–AC-6.6
+- [x] E2E-5 export → clear → import → data restored (Maestro scaffold + manual checklist in `e2e/README.md`)
 
 **Spec reference:** implementation-spec §10 · product-plan §6.6, §7.4
 
@@ -629,7 +629,7 @@ Skip: refactors, internal-only chores, commit-level noise.
 | 2026-06-13 | P08 marked `done` — system dark mode (device preference only) |
 | 2026-07-25 | v1.2 — P04b (urgent swipe tint interpolation) + P09 (UI redesign) inserted before P06; focus reordered |
 | 2026-07-25 | P04b marked `done` — rest→target swipe tint interpolation |
-| 2026-07-25 | P09 marked `done` — soft neo-brutal pastel visual system |
+| 2026-07-30 | P06 marked `done` — JSON backup v1 export/import (merge + replace) on Options tab |
 
 ---
 

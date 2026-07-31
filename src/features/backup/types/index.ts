@@ -1,2 +1,1 @@
-/** Placeholder — backup types land in P06. */
-export type BackupScaffold = never;
+export type { BackupV1, ImportMode } from "./backup-v1";

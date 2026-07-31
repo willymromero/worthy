@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useResetAppSession } from "@/common/app/AppProfileContext";
+import { BackupSection } from "@/features/backup/components/backup-section";
 import {
   BottomTabInset,
   Radius,
@@ -57,13 +58,20 @@ export function OptionsScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={["top"]}>
-        <View style={[ScreenContentColumn, styles.content]}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator
+        >
+          <View style={[ScreenContentColumn, styles.content]}>
           <ThemedText type="title" style={styles.title}>
             {t("options.title")}
           </ThemedText>
           <ThemedText type="default" themeColor="textSecondary" style={styles.subtitle}>
             {t("options.subtitle")}
           </ThemedText>
+
+          <BackupSection />
 
           <ThemedView type="backgroundElement" style={[styles.section, Shadows.card]}>
             <ThemedText type="smallBold">{t("options.debugSection")}</ThemedText>
@@ -113,7 +121,8 @@ export function OptionsScreen() {
               </ThemedText>
             </Pressable>
           </ThemedView>
-        </View>
+          </View>
+        </ScrollView>
       </SafeAreaView>
 
       <Dayscape24hDemo
@@ -131,10 +140,11 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
-  content: {
-    flex: 1,
-    paddingTop: Spacing.three,
+  scrollContent: {
     paddingBottom: BottomTabInset + Spacing.three,
+    paddingTop: Spacing.three,
+  },
+  content: {
     gap: Spacing.three,
   },
   title: {

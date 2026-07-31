@@ -1,5 +1,5 @@
 import { Colors } from "../colors";
-import { MaxContentWidth, Spacing } from "../metrics";
+import { MaxContentWidth, Spacing } from "../spacing";
 import {
   getScrollIndicatorStyle,
   ScreenContentColumn,

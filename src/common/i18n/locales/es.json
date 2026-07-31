@@ -102,7 +102,31 @@
     "dayscapeDemoOpen": "Ver paisaje 24h",
     "dayscapeDemoClose": "Cerrar",
     "dayscapeDemoTitle": "Paisaje de 24 horas",
-    "dayscapeDemoSubtitle": "00 → 23 · amanecer, día, atardecer y noche"
+    "dayscapeDemoSubtitle": "00 → 23 · amanecer, día, atardecer y noche",
+    "backup": {
+      "sectionTitle": "Respaldo",
+      "sectionDescription": "Exporta tus calificaciones y horario a un archivo JSON, o importa un respaldo de otro dispositivo.",
+      "schemaVersionLabel": "Formato de respaldo v1",
+      "export": "Exportar respaldo",
+      "import": "Importar respaldo",
+      "exporting": "Exportando…",
+      "importing": "Importando…",
+      "exportSuccessTitle": "Respaldo listo",
+      "exportWebMessage": "La exportación en web es limitada en v1. Usa la app de iOS o Android para compartir un archivo de respaldo.",
+      "importSuccessTitle": "Respaldo importado",
+      "importSuccessMessage": "Tus calificaciones y horario se restauraron desde el archivo de respaldo.",
+      "importModeTitle": "Importar respaldo",
+      "importModeMessage": "Combinar conserva los registros más recientes. Reemplazar borra primero las calificaciones y bloques actuales.",
+      "importModeMerge": "Combinar",
+      "importModeReplace": "Reemplazar todo",
+      "importModeCancel": "Cancelar",
+      "errorTitle": "Error de respaldo",
+      "errorInvalidJson": "El archivo seleccionado no es JSON válido.",
+      "errorUnsupportedVersion": "Este respaldo usa una versión de formato no compatible.",
+      "errorValidation": "El archivo de respaldo no pasó la validación.",
+      "errorSharingUnavailable": "Compartir no está disponible en este dispositivo.",
+      "errorWebImport": "La importación en web no está disponible en v1. Usa la app de iOS o Android."
+    }
   },
   "onboarding": {
     "honest1": "Cada hora cuenta. Desliza a la derecha si valió la pena.",

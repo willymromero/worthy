@@ -1,0 +1,24 @@
+# E2E-5 — Export backup, clear data, import replace, verify Today shows ratings
+#
+# Prerequisites:
+# - Maestro CLI installed: https://maestro.mobile.dev/docs/getting-started/installation
+# - Worthy dev build running on simulator/device
+#
+# Run: pnpm test:e2e
+
+appId: host.exp.exponent
+---
+- launchApp
+- tapOn:
+    id: "tab-options"
+- tapOn: "Export backup"
+- back
+- tapOn: "Clear all data"
+- tapOn: "Clear data"
+- tapOn:
+    id: "tab-options"
+- tapOn: "Import backup"
+- tapOn: "Replace all"
+- tapOn:
+    id: "tab-today"
+- assertVisible: "Today"

@@ -525,12 +525,12 @@ Every UI string added in Slices 2–7 **must** use `useTranslation()` and add ke
 
 ### 9.2 Acceptance Criteria
 
-- [ ] **AC-6.1** Export produces `schemaVersion: 1`, `exportedAt` UTC, all ratings with `timezone`.
-- [ ] **AC-6.2** Import merge: existing newer rating kept; older backup rating skipped.
-- [ ] **AC-6.3** Import replace: DB matches backup exactly after import.
-- [ ] **AC-6.4** Invalid JSON shows user-facing error (no crash).
-- [ ] **AC-6.5** Round-trip: export → import replace → byte-equivalent domain data.
-- [ ] **AC-6.6** `profile.timezone` after import = device timezone (not backup stale zone).
+- [x] **AC-6.1** Export produces `schemaVersion: 1`, `exportedAt` UTC, all ratings with `timezone`.
+- [x] **AC-6.2** Import merge: existing newer rating kept; older backup rating skipped.
+- [x] **AC-6.3** Import replace: DB matches backup exactly after import.
+- [x] **AC-6.4** Invalid JSON shows user-facing error (no crash).
+- [x] **AC-6.5** Round-trip: export → import replace → byte-equivalent domain data.
+- [x] **AC-6.6** `profile.timezone` after import = device timezone (not backup stale zone).
 
 ### 9.3 Unit Tests
 
