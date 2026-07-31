@@ -22,6 +22,7 @@ const PINE_TREE_X = 118;
 type HourDayscapeProps = {
   hour: number;
   idPrefix: string;
+  tall?: boolean;
 };
 
 type CelestialBodyProps = {
@@ -173,7 +174,7 @@ function Stars({ opacity }: { opacity: number }) {
   );
 }
 
-export function HourDayscape({ hour, idPrefix }: HourDayscapeProps) {
+export function HourDayscape({ hour, idPrefix, tall = false }: HourDayscapeProps) {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const hourFraction = hour + 0.5;
@@ -205,7 +206,7 @@ export function HourDayscape({ hour, idPrefix }: HourDayscapeProps) {
     <View pointerEvents="none" style={styles.container}>
       <Svg
         height="100%"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio={tall ? "xMidYMax slice" : "xMidYMid slice"}
         viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
         width="100%"
       >

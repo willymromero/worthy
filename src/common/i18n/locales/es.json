@@ -32,7 +32,9 @@
       "close": "Cerrar",
       "progress": "{{current}} de {{total}}",
       "allRated": "Todas las horas calificadas",
-      "done": "Listo"
+      "done": "Listo",
+      "swipeLeft": "No valió la pena",
+      "swipeRight": "Valió la pena"
     },
     "heatmap": {
       "title": "Últimas 12 semanas",

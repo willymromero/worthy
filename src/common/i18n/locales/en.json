@@ -32,7 +32,9 @@
       "close": "Close",
       "progress": "{{current}} of {{total}}",
       "allRated": "All hours rated",
-      "done": "Done"
+      "done": "Done",
+      "swipeLeft": "Not worth",
+      "swipeRight": "Worth it"
     },
     "heatmap": {
       "title": "Last 12 weeks",

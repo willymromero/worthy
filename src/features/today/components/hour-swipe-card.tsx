@@ -43,6 +43,8 @@ type HourSwipeCardProps = {
   isCurrentHour?: boolean;
   blocks?: HourBlockChip[];
   onRate: (worth: boolean) => void;
+  variant?: "list" | "hero";
+  /** @deprecated Use variant="hero" instead */
   compact?: boolean;
 };
 
@@ -52,8 +54,10 @@ export function HourSwipeCard({
   isCurrentHour = false,
   blocks = [],
   onRate,
+  variant = "list",
   compact = false,
 }: HourSwipeCardProps) {
+  const isHero = variant === "hero" || compact;
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const translateX = useSharedValue(0);
@@ -76,8 +80,21 @@ export function HourSwipeCard({
     .join(", ");
 
   useEffect(() => {
-    restRatingSV.value = ratingToCode(state);
-  }, [state, restRatingSV]);
+    const code = ratingToCode(state);
+    restRatingSV.value = code;
+    snapRatingSV.value = code;
+    hasSnapRating.value = false;
+    translateX.value = 0;
+    isDragging.value = false;
+  }, [
+    hour,
+    state,
+    restRatingSV,
+    snapRatingSV,
+    hasSnapRating,
+    translateX,
+    isDragging,
+  ]);
 
   const handleRate = useCallback(
     (worth: boolean) => {
@@ -88,6 +105,7 @@ export function HourSwipeCard({
 
   const panGesture = Gesture.Pan()
     .activeOffsetX([-15, 15])
+    .failOffsetY([-12, 12])
     .onUpdate((event) => {
       isDragging.value = true;
       hasSnapRating.value = false;
@@ -191,20 +209,20 @@ export function HourSwipeCard({
         onAccessibilityAction={handleAccessibilityAction}
         style={[
           styles.card,
-          compact && styles.cardFocused,
+          isHero ? styles.cardHero : null,
           Shadows.card,
           {
-            borderColor: isCurrentHour ? theme.accentPrimary : theme.borderSubtle,
-            borderWidth: isCurrentHour ? 1.5 : 1,
+            borderColor: isCurrentHour && !isHero ? theme.accentPrimary : theme.borderSubtle,
+            borderWidth: isCurrentHour && !isHero ? 1.5 : 1,
           },
           cardAnimatedStyle,
         ]}
       >
-        <HourDayscape hour={hour} idPrefix={`dayscape-${hour}`} />
+        <HourDayscape hour={hour} idPrefix={`dayscape-${hour}`} tall={isHero} />
 
         <Animated.View pointerEvents="none" style={[styles.tintOverlay, tintOverlayStyle]} />
 
-        {isCurrentHour ? (
+        {isCurrentHour && !isHero ? (
           <View style={[styles.nowPill, { backgroundColor: theme.accentPrimary }]}>
             <ThemedText type="smallBold" style={{ color: theme.accentOnPrimary }}>
               {t("today.now")}
@@ -212,14 +230,19 @@ export function HourSwipeCard({
           </View>
         ) : null}
 
-        <View style={[styles.content, compact && styles.contentFocused]}>
-          <View style={styles.timeBlock}>
-            <ThemedText style={[styles.hourNumber, compact ? styles.hourNumberFocused : styles.hourNumberDefault]}>
+        <View style={[styles.content, isHero ? styles.contentHero : null]}>
+          <View style={isHero ? styles.timeBlockHero : styles.timeBlock}>
+            <ThemedText
+              style={[
+                styles.hourNumber,
+                isHero ? styles.hourNumberHero : styles.hourNumberDefault,
+              ]}
+            >
               {hourLabel}
             </ThemedText>
           </View>
 
-          {blocks.length > 0 ? (
+          {!isHero && blocks.length > 0 ? (
             <View style={styles.blocksColumn}>
               <BlockChipRow blocks={blocks} variant="solid" direction="column" align="end" />
             </View>
@@ -236,8 +259,9 @@ const styles = StyleSheet.create({
     minHeight: 112,
     overflow: "hidden",
   },
-  cardFocused: {
-    minHeight: 200,
+  cardHero: {
+    flex: 1,
+    minHeight: 320,
   },
   tintOverlay: {
     position: "absolute",
@@ -266,13 +290,19 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.five,
     zIndex: 1,
   },
-  contentFocused: {
-    gap: Spacing.four,
+  contentHero: {
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: Spacing.five,
-    paddingBottom: Spacing.four,
+    paddingBottom: Spacing.five,
+    paddingTop: Spacing.five,
   },
   timeBlock: {
     flexShrink: 0,
+  },
+  timeBlockHero: {
+    alignItems: "center",
+    justifyContent: "center",
   },
   hourNumber: {
     fontFamily: Fonts.sansBold,
@@ -287,9 +317,11 @@ const styles = StyleSheet.create({
     fontSize: 48,
     lineHeight: 52,
   },
-  hourNumberFocused: {
-    fontSize: 64,
-    lineHeight: 68,
+  hourNumberHero: {
+    fontSize: 88,
+    lineHeight: 92,
+    letterSpacing: -4,
+    textShadowRadius: 8,
   },
   blocksColumn: {
     flex: 1,
